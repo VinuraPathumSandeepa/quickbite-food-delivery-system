@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Icon from "../components/Icon";
@@ -23,6 +23,26 @@ function Login() {
   const [errorMessage, setErrorMessage] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [commercialPlaying, setCommercialPlaying] = useState(false);
+
+  useEffect(() => {
+    const mobile = window.matchMedia("(max-width: 980px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const connection = navigator.connection;
+    const updateAutoplay = () => {
+      setCommercialPlaying(!mobile.matches && !reducedMotion.matches && !connection?.saveData);
+    };
+
+    updateAutoplay();
+    mobile.addEventListener("change", updateAutoplay);
+    reducedMotion.addEventListener("change", updateAutoplay);
+    connection?.addEventListener?.("change", updateAutoplay);
+    return () => {
+      mobile.removeEventListener("change", updateAutoplay);
+      reducedMotion.removeEventListener("change", updateAutoplay);
+      connection?.removeEventListener?.("change", updateAutoplay);
+    };
+  }, []);
 
   const handleChange = (e) => {
     setFormData((previous) => ({
@@ -82,13 +102,26 @@ function Login() {
       <section className="auth-section login-experience">
         <div className="login-shell">
           <div className="login-visual">
+            <img
+              className="login-commercial-media"
+              src={commercialPlaying ? "/quickbite-commercial.gif" : "/quickbite-commercial-poster.jpg"}
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+            />
+            <button
+              className="login-commercial-toggle"
+              type="button"
+              onClick={() => setCommercialPlaying((playing) => !playing)}
+              aria-label={commercialPlaying ? "Pause QuickBite commercial" : "Play QuickBite commercial"}
+              aria-pressed={commercialPlaying}
+            >
+              {commercialPlaying ? "Pause" : "Play"}
+            </button>
             <div className="login-visual-content">
               <span className="login-visual-kicker">THE QUICKBITE EXPERIENCE</span>
-              <h2>Delicious Meals,<br />Delivered to You</h2>
-              <p>Explore your favorites, place an order, and follow every step from kitchen to doorstep.</p>
-              <div className="login-visual-benefits" aria-label="QuickBite features">
-                <span>Fresh choices</span><span>Easy ordering</span><span>Order tracking</span>
-              </div>
+              <h2>Crave. Order. Enjoy.</h2>
+              <p>Your favourites, delivered.</p>
             </div>
           </div>
 
