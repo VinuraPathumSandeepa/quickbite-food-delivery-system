@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
+import Icon from "../components/Icon";
 import { useAuth } from "../context/AuthContext";
 import { getLandingPath } from "../context/session";
 import {
@@ -78,14 +79,29 @@ function Login() {
     <div className="app-page">
       <Navbar />
 
-      <section className="auth-section">
-        <form className="auth-card" onSubmit={handleSubmit}>
-          <h1>Welcome Back</h1>
-          <p>Login to continue your food order journey.</p>
+      <section className="auth-section login-experience">
+        <div className="login-shell">
+          <div className="login-visual">
+            <div className="login-visual-content">
+              <span className="login-visual-kicker">THE QUICKBITE EXPERIENCE</span>
+              <h2>Delicious Meals,<br />Delivered to You</h2>
+              <p>Explore your favorites, place an order, and follow every step from kitchen to doorstep.</p>
+              <div className="login-visual-benefits" aria-label="QuickBite features">
+                <span>Fresh choices</span><span>Easy ordering</span><span>Order tracking</span>
+              </div>
+            </div>
+          </div>
 
-          {errorMessage && <div className="error-box" role="alert">{errorMessage}</div>}
+          <div className="login-form-area">
+            <form className="auth-card login-glass-card" onSubmit={handleSubmit}>
+              <div className="login-brand"><span className="login-brand-icon"><Icon name="menu" size={25} /></span><span>QuickBite<span className="login-brand-dot">.</span></span></div>
+              <span className="login-eyebrow">YOUR TABLE IS WAITING</span>
+              <h1>Welcome Back!</h1>
+              <p className="login-intro">Sign in to continue your QuickBite experience.</p>
 
-          <label htmlFor="login-email">Email</label>
+              {errorMessage && <div className="error-box" role="alert">{errorMessage}</div>}
+
+              <label htmlFor="login-email">Email address</label>
           <input
             id="login-email"
             className={errors.email ? "input-error" : ""}
@@ -94,13 +110,13 @@ function Login() {
             autoComplete="email"
             aria-invalid={Boolean(errors.email)}
             aria-describedby={errors.email ? "login-email-error" : undefined}
-            placeholder="Enter email"
+            placeholder="you@example.com"
             value={formData.email}
             onChange={handleChange}
           />
           {errors.email && <span className="field-error" id="login-email-error">{errors.email}</span>}
 
-          <label htmlFor="login-password">Password</label>
+              <label htmlFor="login-password">Password</label>
           <div className="password-field">
             <input
               id="login-password"
@@ -122,15 +138,17 @@ function Login() {
             <span className="field-error" id="login-password-error">{errors.password}</span>
           )}
 
-          <button type="submit" className="full-btn" disabled={loggingIn}>
+          <button type="submit" className="full-btn login-submit" disabled={loggingIn} aria-busy={loggingIn}>
             {loggingIn ? "Logging In..." : "Login"}
           </button>
 
           <p className="auth-bottom-text">
-            Do not have an account?{" "}
+            New to QuickBite?{" "}
             <Link to="/register">Create Account</Link>
           </p>
-        </form>
+            </form>
+          </div>
+        </div>
       </section>
     </div>
   );
