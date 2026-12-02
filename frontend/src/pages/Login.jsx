@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Icon from "../components/Icon";
@@ -23,14 +23,19 @@ function Login() {
   const [errorMessage, setErrorMessage] = useState("");
   const [loggingIn, setLoggingIn] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const videoRef = useRef(null);
+  const [commercialEnabled, setCommercialEnabled] = useState(false);
   const [commercialPlaying, setCommercialPlaying] = useState(false);
+  const [commercialFailed, setCommercialFailed] = useState(false);
 
   useEffect(() => {
     const mobile = window.matchMedia("(max-width: 980px)");
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     const connection = navigator.connection;
     const updateAutoplay = () => {
-      setCommercialPlaying(!mobile.matches && !reducedMotion.matches && !connection?.saveData);
+      const allowed = !mobile.matches && !reducedMotion.matches && !connection?.saveData;
+      if (allowed) setCommercialEnabled(true);
+      setCommercialPlaying(allowed);
     };
 
     updateAutoplay();
@@ -43,6 +48,22 @@ function Login() {
       connection?.removeEventListener?.("change", updateAutoplay);
     };
   }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!commercialEnabled || !video || commercialFailed) return;
+    if (commercialPlaying) {
+      video.play().catch(() => setCommercialPlaying(false));
+    } else {
+      video.pause();
+    }
+  }, [commercialEnabled, commercialPlaying, commercialFailed]);
+
+  const toggleCommercial = () => {
+    if (commercialFailed) return;
+    if (!commercialEnabled) setCommercialEnabled(true);
+    setCommercialPlaying((playing) => !playing);
+  };
 
   const handleChange = (e) => {
     setFormData((previous) => ({
@@ -102,21 +123,38 @@ function Login() {
       <section className="auth-section login-experience">
         <div className="login-shell">
           <div className="login-visual">
-            <img
-              className="login-commercial-media"
-              src={commercialPlaying ? "/quickbite-commercial.gif" : "/quickbite-commercial-poster.jpg"}
-              alt=""
-              aria-hidden="true"
-              decoding="async"
-            />
+            {commercialEnabled && !commercialFailed ? (
+              <video
+                ref={videoRef}
+                className="login-commercial-media"
+                src="/media/quickbite-commercial.mp4"
+                poster="/quickbite-commercial-poster.jpg"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="none"
+                aria-hidden="true"
+                onPlay={() => setCommercialPlaying(true)}
+                onPause={() => setCommercialPlaying(false)}
+                onError={() => {
+                  setCommercialFailed(true);
+                  setCommercialPlaying(false);
+                  setCommercialEnabled(false);
+                }}
+              />
+            ) : (
+              <img className="login-commercial-media" src="/quickbite-commercial-poster.jpg" alt="" aria-hidden="true" decoding="async" />
+            )}
             <button
               className="login-commercial-toggle"
               type="button"
-              onClick={() => setCommercialPlaying((playing) => !playing)}
-              aria-label={commercialPlaying ? "Pause QuickBite commercial" : "Play QuickBite commercial"}
+              onClick={toggleCommercial}
+              disabled={commercialFailed}
+              aria-label={commercialFailed ? "Commercial unavailable" : commercialPlaying ? "Pause QuickBite commercial" : "Play QuickBite commercial"}
               aria-pressed={commercialPlaying}
             >
-              {commercialPlaying ? "Pause" : "Play"}
+              {commercialFailed ? "Unavailable" : commercialPlaying ? "Pause" : "Play"}
             </button>
             <div className="login-visual-content">
               <span className="login-visual-kicker">THE QUICKBITE EXPERIENCE</span>
