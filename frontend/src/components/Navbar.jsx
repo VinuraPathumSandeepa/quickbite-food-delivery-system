@@ -2,6 +2,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import Icon from "./Icon";
 import NotificationBell from "./NotificationBell";
+import ThemeSelector from "./ThemeSelector";
 
 const linksByRole = {
   guest: [{ path: "/", label: "Home", icon: "home" }, { path: "/menu", label: "Menu", icon: "menu" }, { path: "/login", label: "Login", icon: "login", mobileOnly: true }, { path: "/register", label: "Join", icon: "plus", mobileOnly: true }],
@@ -39,6 +40,7 @@ function Navbar() {
       </nav>
 
       <div className="nav-actions">
+        <ThemeSelector />
         {currentUser ? (
           <>
             {currentUser.role === "CUSTOMER" && <NotificationBell />}

@@ -1,0 +1,13 @@
+{
+  "frameCount": 60,
+  "firstFrame": 0,
+  "lastFrame": 59,
+  "width": 1280,
+  "height": 720,
+  "sourceFps": 24,
+  "sourceStartSeconds": 0.5,
+  "sourceEndSecondsExclusive": 3.0,
+  "pattern": "frames/frame-{index:03d}.webp",
+  "totalFrameBytes": 3194710,
+  "notes": "Use the same frames forward for separation and backward for reassembly. Source has a double-to-single patty morph and brief ghosting; intended for local visual prototype only."
+}

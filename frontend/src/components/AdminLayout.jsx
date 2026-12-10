@@ -2,6 +2,7 @@ import { Link, NavLink, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import NotificationBell from "./NotificationBell";
 import Icon from "./Icon";
+import ThemeSelector from "./ThemeSelector";
 
 function AdminLayout({ title, subtitle, children }) {
   const { currentUser, logoutUser } = useAuth();
@@ -135,6 +136,7 @@ function AdminLayout({ title, subtitle, children }) {
           </div>
 
           <div className="layout-header-actions">
+            <ThemeSelector />
             <NotificationBell />
 
             <button

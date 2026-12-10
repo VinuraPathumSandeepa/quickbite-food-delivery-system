@@ -1,0 +1,18 @@
+.beyond-promo-section { padding: 24px clamp(20px, 5vw, 80px) 80px; background: var(--page-bg); }
+.beyond-promo { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .9fr); align-items: center; width: min(1320px, 100%); min-height: 340px; margin: 0 auto; overflow: hidden; border: 1px solid #303037; border-radius: 28px; background: #101112; color: #f8f0e6; box-shadow: 0 26px 65px rgba(12,13,16,.22); isolation: isolate; }
+.beyond-promo::after { position: absolute; inset: 0; z-index: -1; content: ""; pointer-events: none; background: radial-gradient(circle at 78% 50%, rgba(255,96,56,.12), transparent 36%); }
+.beyond-promo-copy { position: relative; z-index: 1; padding: clamp(30px, 4vw, 66px); }
+.beyond-promo-eyebrow { display: inline-flex; align-items: center; gap: 10px; color: #ff9a74; font-size: 11px; font-weight: 850; letter-spacing: .17em; }
+.beyond-promo-eyebrow i { width: 24px; height: 1px; background: #ff6038; }
+.beyond-promo h2 { max-width: 13ch; margin: 15px 0 14px; color: #fff4e9; font: 400 clamp(34px, 4vw, 56px)/1.04 Georgia, Cambria, serif; letter-spacing: -.055em; text-wrap: balance; }
+.beyond-promo p { margin: 0; color: #c9c2bc; font-size: 15px; line-height: 1.6; }
+.beyond-promo-link { display: inline-flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 46px; margin-top: 26px; padding: 10px 18px; border-radius: 999px; background: #ff6038; color: #16212d; font-size: 12px; font-weight: 900; letter-spacing: .04em; box-shadow: 0 13px 30px rgba(255,96,56,.2); transition: transform .2s, background .2s, box-shadow .2s; }
+.beyond-promo-link span { font-size: 18px; line-height: 1; }
+.beyond-promo-link:hover { transform: translateY(-2px); background: #ff9a74; box-shadow: 0 17px 36px rgba(255,96,56,.28); }
+.beyond-promo-link:focus-visible { outline: 2px solid #fff4e9; outline-offset: 4px; }
+.beyond-promo-visual { align-self: stretch; position: relative; min-height: 300px; overflow: hidden; }
+.beyond-promo-visual img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 82% center; }
+.beyond-promo-visual::after { position: absolute; inset: 0; content: ""; pointer-events: none; background: linear-gradient(90deg, #101112, transparent 34%), linear-gradient(0deg, rgba(16,17,18,.3), transparent 40%); }
+@media (max-width: 800px) { .beyond-promo { grid-template-columns: 1fr; } .beyond-promo-visual { min-height: 215px; order: -1; } .beyond-promo-visual::after { background: linear-gradient(0deg, #101112, transparent 42%); } .beyond-promo-copy { padding: 0 28px 30px; } .beyond-promo h2 { font-size: clamp(34px, 7vw, 48px); } }
+@media (max-width: 420px) { .beyond-promo-section { padding: 16px 14px 52px; } .beyond-promo { border-radius: 22px; } .beyond-promo-visual { min-height: 190px; } .beyond-promo-copy { padding: 0 22px 26px; } .beyond-promo h2 { font-size: 34px; } .beyond-promo-link { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .beyond-promo-link { transition: none; } .beyond-promo-link:hover { transform: none; } }

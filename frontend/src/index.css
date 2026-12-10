@@ -60,7 +60,7 @@ img {
 .app-page {
   width: 100%;
   min-height: 100vh;
-  background: #ffffff;
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -75,7 +75,7 @@ img {
   align-items: center;
   justify-content: space-between;
   gap: 26px;
-  background: #ffffff;
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
@@ -94,7 +94,7 @@ img {
 .brand-icon {
   width: 42px;
   height: 42px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   border-radius: 14px;
   display: grid;
   place-items: center;
@@ -107,7 +107,7 @@ img {
 }
 
 .nav-link {
-  color: #707783;
+  color: var(--muted);
   padding: 10px 12px;
   border-radius: 12px;
   font-weight: 700;
@@ -116,12 +116,12 @@ img {
 
 .nav-link:hover {
   color: var(--primary);
-  background: #fff3ed;
+  background: var(--surface-accent);
 }
 
 .active-nav-link {
   color: var(--primary) !important;
-  background: #fff3ed;
+  background: var(--surface-accent);
 }
 
 .nav-actions {
@@ -136,7 +136,7 @@ img {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 8px 14px 8px 8px;
@@ -147,7 +147,7 @@ img {
 
 .user-profile-chip:hover {
   transform: translateY(-2px);
-  background: #fff6f1;
+  background: var(--surface-accent);
   border-color: #ffd4c4;
 }
 
@@ -226,7 +226,7 @@ img {
   border-radius: 18px;
   border: 1px solid #ffd0bf;
   color: var(--primary);
-  background: #ffffff;
+  background: var(--surface);
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -251,7 +251,7 @@ img {
   padding: 16px 22px;
   margin-top: 14px;
   border-radius: 18px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid #ffd0bf;
   color: var(--primary);
 }
@@ -263,7 +263,7 @@ img {
 }
 
 .back-btn {
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 14px;
   padding: 12px 20px;
@@ -278,7 +278,7 @@ img {
 }
 
 .table-edit-btn {
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 12px;
   padding: 10px 14px;
@@ -304,7 +304,7 @@ img {
 .outline-full-btn:hover,
 .back-btn:hover {
   transform: translateY(-2px);
-  background: #fff6f1;
+  background: var(--surface-accent);
 }
 
 .danger-btn:hover,
@@ -340,7 +340,7 @@ button:disabled {
 
 .hero-badge {
   display: inline-flex;
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 999px;
   padding: 10px 16px;
@@ -384,7 +384,7 @@ button:disabled {
   overflow: hidden;
   position: relative;
   box-shadow: 0 30px 70px rgba(25, 32, 42, 0.16);
-  background: #f3f4f6;
+  background: var(--surface-elevated);
 }
 
 .hero-image-card img {
@@ -470,7 +470,7 @@ button:disabled {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 28px;
   overflow: hidden;
@@ -546,7 +546,7 @@ button:disabled {
 
 .collections-section {
   padding: 70px 60px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .collection-grid {
@@ -557,7 +557,7 @@ button:disabled {
 }
 
 .collection-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 28px;
   overflow: hidden;
   box-shadow: 0 22px 45px rgba(25, 32, 42, 0.08);
@@ -622,7 +622,7 @@ button:disabled {
 
 .page-header {
   padding: 52px 60px;
-  background: #ffffff;
+  background: var(--surface);
   border-bottom: 1px solid var(--border);
 }
 
@@ -670,12 +670,12 @@ button:disabled {
   display: grid;
   place-items: center;
   padding: 60px 22px;
-  background: #fafbfc;
+  background: var(--page-bg);
 }
 
 .auth-card {
   width: min(460px, 100%);
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 30px;
   padding: 42px;
@@ -721,7 +721,7 @@ button:disabled {
   border: 1px solid var(--border);
   border-radius: 16px;
   outline: none;
-  background: #ffffff;
+  background: var(--surface);
   font-size: 15px;
 }
 
@@ -758,7 +758,7 @@ textarea:focus {
 }
 
 .dashboard-card {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 28px;
   padding: 34px;
@@ -795,7 +795,7 @@ textarea:focus {
 
 .dashboard-card:hover {
   transform: translateY(-5px);
-  background: #fff6f1;
+  background: var(--surface-accent);
   color: var(--primary);
 }
 
@@ -805,7 +805,7 @@ textarea:focus {
 
 .menu-controls,
 .search-filter-card {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 24px;
   box-shadow: var(--shadow);
@@ -840,7 +840,7 @@ textarea:focus {
   grid-template-columns: 170px 1fr 180px;
   gap: 24px;
   align-items: center;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 26px;
   padding: 22px;
@@ -877,7 +877,7 @@ textarea:focus {
 
 .cart-summary {
   margin-top: 28px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 28px;
   padding: 30px;
@@ -914,7 +914,7 @@ textarea:focus {
 
 .checkout-card,
 .payment-info-card {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 28px;
   padding: 34px;
@@ -928,7 +928,7 @@ textarea:focus {
 }
 
 .card-payment-box {
-  background: #fff8f5;
+  background: var(--surface-accent);
   border: 1px solid #ffd7c8;
   border-radius: 22px;
   padding: 22px;
@@ -942,7 +942,7 @@ textarea:focus {
 }
 
 .payment-method-box {
-  background: #fafafa;
+  background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 18px;
@@ -961,7 +961,7 @@ textarea:focus {
 .order-card {
   position: relative;
   overflow: hidden;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 28px;
   padding: 30px;
@@ -1010,7 +1010,7 @@ textarea:focus {
 }
 
 .order-info-grid div {
-  background: #fafafa;
+  background: var(--surface-elevated);
   border-radius: 18px;
   padding: 18px;
 }
@@ -1049,7 +1049,7 @@ textarea:focus {
 .admin-order-actions,
 .delivery-actions {
   margin-left: 8px;
-  background: #fafafa;
+  background: var(--surface-elevated);
   border-radius: 22px;
   padding: 22px;
   display: grid;
@@ -1088,7 +1088,7 @@ textarea:focus {
 
 .admin-form-card,
 .admin-table-card {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 28px;
   padding: 34px;
@@ -1125,7 +1125,7 @@ textarea:focus {
 }
 
 .admin-table th {
-  background: #fafafa;
+  background: var(--surface-elevated);
   color: var(--dark);
 }
 
@@ -1140,7 +1140,7 @@ textarea:focus {
 }
 
 .admin-food-card {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 24px;
   overflow: hidden;
@@ -1158,7 +1158,7 @@ textarea:focus {
   height: 220px;
   object-fit: cover;
   display: block;
-  background: #f3f4f6;
+  background: var(--surface-elevated);
 }
 
 .admin-food-info {
@@ -1199,7 +1199,7 @@ textarea:focus {
 .tracking-card,
 .tracking-info-card,
 .cancelled-box {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
   border-radius: 26px;
@@ -1334,7 +1334,7 @@ textarea:focus {
   grid-template-columns: 90px 1fr 140px;
   gap: 18px;
   align-items: center;
-  background: #fafafa;
+  background: var(--surface-elevated);
   border-radius: 18px;
   padding: 16px;
 }
@@ -1359,7 +1359,7 @@ textarea:focus {
 
 .profile-overview-card,
 .profile-form-card {
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
   border-radius: 28px;
@@ -1399,7 +1399,7 @@ textarea:focus {
 
 .profile-role-badge {
   display: inline-flex;
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 999px;
   padding: 10px 16px;
@@ -1437,7 +1437,7 @@ textarea:focus {
 
 .primary-badge,
 .status-pill {
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
 }
 
@@ -1479,7 +1479,7 @@ textarea:focus {
 .empty-box,
 .empty-state-card {
   text-align: center;
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
   border-radius: 28px;
@@ -1490,7 +1490,7 @@ textarea:focus {
   width: 82px;
   height: 82px;
   border-radius: 50%;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 38px;
@@ -1510,7 +1510,7 @@ textarea:focus {
 }
 
 .loading-box {
-  background: #ffffff;
+  background: var(--surface);
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
   border-radius: 24px;
@@ -1625,7 +1625,7 @@ textarea:focus {
 
   .nav-link {
     white-space: nowrap;
-    background: #fafafa;
+    background: var(--surface-elevated);
   }
 
   .hero-section {
@@ -1831,7 +1831,7 @@ textarea:focus {
 
 .filter-kicker {
   display: inline-flex;
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 999px;
   padding: 8px 14px;
@@ -1850,7 +1850,7 @@ textarea:focus {
 }
 
 .results-count {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   color: var(--primary);
   border-radius: 999px;
@@ -1864,7 +1864,7 @@ textarea:focus {
   display: grid;
   grid-template-columns: 42px 1fr 42px;
   align-items: center;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 22px;
   padding: 8px 12px;
@@ -1877,7 +1877,7 @@ textarea:focus {
   height: 42px;
   display: grid;
   place-items: center;
-  background: #fff3ed;
+  background: var(--surface-accent);
   border-radius: 14px;
   font-size: 18px;
 }
@@ -1901,7 +1901,7 @@ textarea:focus {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #f3f4f6;
+  background: var(--surface-elevated);
   color: var(--muted);
   font-weight: 900;
   cursor: pointer;
@@ -1919,7 +1919,7 @@ textarea:focus {
 }
 
 .filter-group {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 24px;
   padding: 24px;
@@ -1963,14 +1963,14 @@ textarea:focus {
 
 .category-chip,
 .sort-chip {
-  background: #f7f8fa;
+  background: var(--page-bg);
   color: var(--muted);
   border: 1px solid #edf0f3;
 }
 
 .category-chip:hover,
 .sort-chip:hover {
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   transform: translateY(-2px);
 }
@@ -1984,7 +1984,7 @@ textarea:focus {
 }
 
 .clear-filter-btn {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--dark);
   border: 1px solid var(--border);
 }
@@ -2054,7 +2054,7 @@ textarea:focus {
   top: calc(100% + 10px);
   left: 0;
   right: 0;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 24px;
   box-shadow: 0 24px 60px rgba(25, 32, 42, 0.16);
@@ -2076,7 +2076,7 @@ textarea:focus {
 }
 
 .suggestion-item:hover {
-  background: #fff6f1;
+  background: var(--surface-accent);
 }
 
 .suggestion-left {
@@ -2100,7 +2100,7 @@ textarea:focus {
 .suggestion-icon {
   display: grid;
   place-items: center;
-  background: #fff3ed;
+  background: var(--surface-accent);
   font-size: 22px;
 }
 
@@ -2144,7 +2144,7 @@ textarea:focus {
 }
 
 .resource-card {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 30px;
   padding: 42px;
@@ -2172,7 +2172,7 @@ textarea:focus {
 
 .resource-info-grid div,
 .contact-note-box {
-  background: #fafafa;
+  background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: 22px;
   padding: 24px;
@@ -2186,7 +2186,7 @@ textarea:focus {
 
 .contact-note-box {
   margin-top: 24px;
-  background: #fff6f1;
+  background: var(--surface-accent);
   border-color: #ffd4c4;
 }
 
@@ -2219,7 +2219,7 @@ textarea:focus {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 290px 1fr;
-  background: #f6f7fb;
+  background: var(--page-bg);
 }
 
 .admin-sidebar {
@@ -2384,7 +2384,7 @@ textarea:focus {
   display: flex;
   align-items: center;
   gap: 12px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 999px;
   padding: 8px 16px 8px 8px;
@@ -2415,7 +2415,7 @@ textarea:focus {
 }
 
 .admin-stat-card {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 26px;
   padding: 26px;
@@ -2439,7 +2439,7 @@ textarea:focus {
   width: 48px;
   height: 48px;
   border-radius: 16px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 22px;
@@ -2472,7 +2472,7 @@ textarea:focus {
 }
 
 .admin-dashboard-panel {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 28px;
   padding: 30px;
@@ -2541,7 +2541,7 @@ textarea:focus {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  background: #fafafa;
+  background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: 18px;
   padding: 16px;
@@ -2558,7 +2558,7 @@ textarea:focus {
 }
 
 .admin-empty-mini {
-  background: #fafafa;
+  background: var(--surface-elevated);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 28px;
@@ -2731,7 +2731,7 @@ textarea:focus {
 }
 
 .chart-badge {
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 999px;
   padding: 10px 16px;
@@ -2890,7 +2890,7 @@ textarea:focus {
 
 .login-prompt-card {
   width: min(430px, 100%);
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 30px;
   padding: 38px;
   text-align: center;
@@ -2906,7 +2906,7 @@ textarea:focus {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #f4f5f7;
+  background: var(--surface-elevated);
   color: var(--muted);
   font-weight: 900;
   cursor: pointer;
@@ -2921,7 +2921,7 @@ textarea:focus {
   width: 82px;
   height: 82px;
   border-radius: 50%;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 38px;
@@ -2979,7 +2979,7 @@ textarea:focus {
   right: 28px;
   bottom: 28px;
   width: min(420px, calc(100% - 40px));
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 24px;
   padding: 20px;
   display: flex;
@@ -3037,7 +3037,7 @@ textarea:focus {
 .cart-toast-actions button {
   border-radius: 14px;
   padding: 10px 14px;
-  background: #f4f5f7;
+  background: var(--surface-elevated);
   color: var(--dark);
   font-weight: 900;
   cursor: pointer;
@@ -3055,7 +3055,7 @@ textarea:focus {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: #f4f5f7;
+  background: var(--surface-elevated);
   color: var(--muted);
   cursor: pointer;
   font-weight: 900;
@@ -3106,7 +3106,7 @@ textarea:focus {
 
 .confirm-modal-card {
   width: min(440px, 100%);
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 30px;
   padding: 38px;
   text-align: center;
@@ -3122,7 +3122,7 @@ textarea:focus {
   width: 38px;
   height: 38px;
   border-radius: 50%;
-  background: #f4f5f7;
+  background: var(--surface-elevated);
   color: var(--muted);
   font-weight: 900;
   cursor: pointer;
@@ -3171,7 +3171,7 @@ textarea:focus {
 }
 
 .confirm-cancel-btn {
-  background: #f4f5f7;
+  background: var(--surface-elevated);
   color: var(--dark);
 }
 
@@ -3216,7 +3216,7 @@ textarea:focus {
 
 .cart-section {
   padding: 70px 7%;
-  background: #f7f9fb;
+  background: var(--page-bg);
   min-height: 70vh;
 }
 
@@ -3227,7 +3227,7 @@ textarea:focus {
 }
 
 .cart-item-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 30px;
   padding: 26px;
   display: grid;
@@ -3296,7 +3296,7 @@ textarea:focus {
 }
 
 .cart-remove-btn {
-  background: #fff0ea;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 16px;
   padding: 14px 18px;
@@ -3312,7 +3312,7 @@ textarea:focus {
 }
 
 .cart-summary-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 30px;
   padding: 34px;
   margin-top: 34px;
@@ -3385,12 +3385,12 @@ textarea:focus {
 
 .customer-dashboard-section {
   padding: 70px 7%;
-  background: linear-gradient(135deg, #f7f9fb, #fff7f3);
+  background: linear-gradient(135deg, var(--page-bg), var(--surface-accent));
   min-height: 80vh;
 }
 
 .customer-dashboard-hero {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 34px;
   padding: 44px;
   display: grid;
@@ -3439,7 +3439,7 @@ textarea:focus {
 }
 
 .customer-hero-action-card {
-  background: linear-gradient(135deg, #fff3ed, #ffffff);
+  background: linear-gradient(135deg, var(--surface-accent), var(--surface));
   border-radius: 28px;
   padding: 28px;
   position: relative;
@@ -3471,7 +3471,7 @@ textarea:focus {
 }
 
 .customer-stat-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 28px;
   padding: 28px;
   border: 1px solid #eef0f3;
@@ -3487,7 +3487,7 @@ textarea:focus {
   top: -38px;
   width: 110px;
   height: 110px;
-  background: #fff1eb;
+  background: var(--surface-accent);
   border-radius: 50%;
 }
 
@@ -3495,7 +3495,7 @@ textarea:focus {
   width: 54px;
   height: 54px;
   border-radius: 18px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 24px;
@@ -3530,7 +3530,7 @@ textarea:focus {
 }
 
 .customer-panel {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 34px;
   padding: 34px;
   border: 1px solid #eef0f3;
@@ -3560,14 +3560,14 @@ textarea:focus {
   width: 50px;
   height: 50px;
   border-radius: 18px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 24px;
 }
 
 .active-order-card {
-  background: linear-gradient(135deg, #f9fafb, #ffffff);
+  background: linear-gradient(135deg, var(--surface-elevated), var(--surface));
   border-radius: 26px;
   padding: 26px;
   border: 1px solid #eef0f3;
@@ -3600,7 +3600,7 @@ textarea:focus {
 }
 
 .active-order-info div {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 20px;
   padding: 18px;
   border: 1px solid #eef0f3;
@@ -3628,7 +3628,7 @@ textarea:focus {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border-radius: 20px;
   padding: 14px;
 }
@@ -3667,7 +3667,7 @@ textarea:focus {
 }
 
 .customer-empty-box {
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border-radius: 26px;
   padding: 34px;
   text-align: center;
@@ -3705,7 +3705,7 @@ textarea:focus {
   grid-template-columns: 1fr 220px 90px;
   gap: 20px;
   align-items: center;
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border-radius: 22px;
   padding: 18px 20px;
 }
@@ -3773,7 +3773,7 @@ textarea:focus {
 }
 
 .cart-overview-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 28px;
   padding: 26px;
   display: flex;
@@ -3792,7 +3792,7 @@ textarea:focus {
   top: -36px;
   width: 110px;
   height: 110px;
-  background: #fff1eb;
+  background: var(--surface-accent);
   border-radius: 50%;
 }
 
@@ -3800,7 +3800,7 @@ textarea:focus {
   width: 58px;
   height: 58px;
   border-radius: 20px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 26px;
@@ -3829,7 +3829,7 @@ textarea:focus {
 }
 
 .cart-ready-card {
-  background: linear-gradient(135deg, #ffffff, #fff7f3);
+  background: linear-gradient(135deg, var(--surface), var(--surface-accent));
 }
 
 /* ================================
@@ -3857,7 +3857,7 @@ textarea:focus {
   width: 58px;
   height: 58px;
   border-radius: 20px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 28px;
@@ -3941,13 +3941,13 @@ textarea:focus {
 }
 
 .nav-link:hover {
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   transform: translateY(-1px);
 }
 
 .active-nav-link {
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   box-shadow: 0 10px 24px rgba(255, 90, 42, 0.12);
 }
@@ -3962,7 +3962,7 @@ textarea:focus {
 
 .cart-section {
   padding: 70px 7%;
-  background: #f7f9fb;
+  background: var(--page-bg);
   min-height: 70vh;
 }
 
@@ -3980,7 +3980,7 @@ textarea:focus {
 }
 
 .cart-item-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 30px;
   padding: 26px;
   display: grid;
@@ -4012,7 +4012,7 @@ textarea:focus {
 
 .cart-item-badge {
   display: inline-flex;
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 999px;
   padding: 8px 12px;
@@ -4041,7 +4041,7 @@ textarea:focus {
 }
 
 .cart-food-actions {
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border-radius: 22px;
   padding: 20px;
   display: flex;
@@ -4061,7 +4061,7 @@ textarea:focus {
   padding: 14px 16px;
   font-size: 15px;
   outline: none;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .cart-food-actions input:focus {
@@ -4070,7 +4070,7 @@ textarea:focus {
 }
 
 .cart-remove-btn {
-  background: #fff0ea;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 16px;
   padding: 14px 18px;
@@ -4086,7 +4086,7 @@ textarea:focus {
 }
 
 .cart-summary-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 30px;
   padding: 30px;
   box-shadow: 0 18px 45px rgba(21, 27, 38, 0.06);
@@ -4119,7 +4119,7 @@ textarea:focus {
   width: 58px;
   height: 58px;
   border-radius: 20px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 28px;
@@ -4204,7 +4204,7 @@ textarea:focus {
 
 .my-orders-section {
   padding: 70px 7%;
-  background: #f7f9fb;
+  background: var(--page-bg);
   min-height: 70vh;
 }
 
@@ -4216,7 +4216,7 @@ textarea:focus {
 }
 
 .orders-overview-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 28px;
   padding: 26px;
   display: flex;
@@ -4235,7 +4235,7 @@ textarea:focus {
   top: -36px;
   width: 110px;
   height: 110px;
-  background: #fff1eb;
+  background: var(--surface-accent);
   border-radius: 50%;
 }
 
@@ -4243,7 +4243,7 @@ textarea:focus {
   width: 58px;
   height: 58px;
   border-radius: 20px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 26px;
@@ -4272,7 +4272,7 @@ textarea:focus {
 }
 
 .orders-toolbar {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 30px;
   padding: 30px;
   border: 1px solid #eef0f3;
@@ -4297,7 +4297,7 @@ textarea:focus {
 
 .orders-search-box {
   width: min(420px, 100%);
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border: 1px solid #eef0f3;
   border-radius: 18px;
   padding: 0 14px;
@@ -4319,7 +4319,7 @@ textarea:focus {
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: #fff0ea;
+  background: var(--surface-accent);
   color: var(--primary);
   cursor: pointer;
   font-weight: 900;
@@ -4333,7 +4333,7 @@ textarea:focus {
 }
 
 .orders-filter-tab {
-  background: #ffffff;
+  background: var(--surface);
   color: var(--muted);
   border: 1px solid #eef0f3;
   padding: 13px 18px;
@@ -4344,7 +4344,7 @@ textarea:focus {
 }
 
 .orders-filter-tab:hover {
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
 }
 
@@ -4362,7 +4362,7 @@ textarea:focus {
 }
 
 .professional-order-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 32px;
   padding: 30px;
   border: 1px solid #eef0f3;
@@ -4392,7 +4392,7 @@ textarea:focus {
 
 .order-id-badge {
   display: inline-flex;
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 999px;
   padding: 8px 13px;
@@ -4427,7 +4427,7 @@ textarea:focus {
 }
 
 .professional-order-details-grid div {
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border-radius: 20px;
   padding: 18px;
   border: 1px solid #eef0f3;
@@ -4447,7 +4447,7 @@ textarea:focus {
 }
 
 .professional-order-items {
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border-radius: 24px;
   padding: 22px;
   border: 1px solid #eef0f3;
@@ -4494,7 +4494,7 @@ textarea:focus {
 }
 
 .order-cancel-btn {
-  background: #fff0ea;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 16px;
   padding: 14px 22px;
@@ -4576,7 +4576,7 @@ textarea:focus {
 
 .order-success-card {
   width: min(560px, 100%);
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 34px;
   padding: 42px;
   text-align: center;
@@ -4609,7 +4609,7 @@ textarea:focus {
 }
 
 .order-success-details {
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border: 1px solid #eef0f3;
   border-radius: 24px;
   padding: 20px;
@@ -4621,7 +4621,7 @@ textarea:focus {
 }
 
 .order-success-details div {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 18px;
   padding: 16px;
   border: 1px solid #eef0f3;
@@ -4687,7 +4687,7 @@ textarea:focus {
 
 .pro-profile-section {
   padding: 70px 7%;
-  background: #f7f9fb;
+  background: var(--page-bg);
   min-height: 70vh;
 }
 
@@ -4708,7 +4708,7 @@ textarea:focus {
 .pro-profile-info-card,
 .pro-profile-header-card,
 .pro-profile-form-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 30px;
   border: 1px solid #eef0f3;
   box-shadow: 0 18px 45px rgba(21, 27, 38, 0.06);
@@ -4728,7 +4728,7 @@ textarea:focus {
   top: -55px;
   width: 150px;
   height: 150px;
-  background: #fff1eb;
+  background: var(--surface-accent);
   border-radius: 50%;
 }
 
@@ -4765,7 +4765,7 @@ textarea:focus {
 
 .pro-profile-role {
   display: inline-flex;
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 999px;
   padding: 9px 15px;
@@ -4802,7 +4802,7 @@ textarea:focus {
   width: 42px;
   height: 42px;
   border-radius: 14px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -4830,7 +4830,7 @@ textarea:focus {
   display: flex;
   align-items: center;
   gap: 14px;
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border: 1px solid #eef0f3;
   border-radius: 20px;
   padding: 15px;
@@ -4839,7 +4839,7 @@ textarea:focus {
 }
 
 .profile-quick-link:hover {
-  background: #fff3ed;
+  background: var(--surface-accent);
   transform: translateY(-2px);
 }
 
@@ -4847,7 +4847,7 @@ textarea:focus {
   width: 44px;
   height: 44px;
   border-radius: 15px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -4904,7 +4904,7 @@ textarea:focus {
   width: 66px;
   height: 66px;
   border-radius: 22px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 30px;
@@ -4936,7 +4936,7 @@ textarea:focus {
   padding: 15px 17px;
   outline: none;
   font-size: 15px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .profile-form-grid textarea {
@@ -4951,7 +4951,7 @@ textarea:focus {
 }
 
 .profile-form-grid input:disabled {
-  background: #f4f5f7;
+  background: var(--surface-elevated);
   color: var(--muted);
 }
 
@@ -5010,7 +5010,7 @@ textarea:focus {
 
 .pro-checkout-section {
   padding: 70px 7%;
-  background: #f7f9fb;
+  background: var(--page-bg);
   min-height: 70vh;
 }
 
@@ -5023,7 +5023,7 @@ textarea:focus {
 
 .pro-checkout-main-card,
 .pro-checkout-summary-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 34px;
   border: 1px solid #eef0f3;
   box-shadow: 0 20px 60px rgba(21, 27, 38, 0.07);
@@ -5050,7 +5050,7 @@ textarea:focus {
   width: 58px;
   height: 58px;
   border-radius: 20px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 26px;
@@ -5098,7 +5098,7 @@ textarea:focus {
   padding: 16px 18px;
   outline: none;
   font-size: 15px;
-  background: #ffffff;
+  background: var(--surface);
 }
 
 .checkout-field-group textarea {
@@ -5126,7 +5126,7 @@ textarea:focus {
 }
 
 .payment-method-card {
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border: 1px solid #eef0f3;
   border-radius: 24px;
   padding: 20px;
@@ -5143,14 +5143,14 @@ textarea:focus {
 .payment-method-card:hover {
   transform: translateY(-2px);
   border-color: rgba(255, 90, 42, 0.35);
-  background: #fff8f5;
+  background: var(--surface-accent);
 }
 
 .payment-method-icon {
   width: 54px;
   height: 54px;
   border-radius: 18px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 25px;
@@ -5173,7 +5173,7 @@ textarea:focus {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: #ffffff;
+  background: var(--surface);
   color: #c6ccd3;
   display: grid;
   place-items: center;
@@ -5181,7 +5181,7 @@ textarea:focus {
 }
 
 .active-payment-method {
-  background: #fff3ed;
+  background: var(--surface-accent);
   border-color: var(--primary);
   box-shadow: 0 14px 30px rgba(255, 90, 42, 0.12);
 }
@@ -5192,7 +5192,7 @@ textarea:focus {
 }
 
 .pro-card-payment-box {
-  background: #fff8f5;
+  background: var(--surface-accent);
   border: 1px solid #ffd8ca;
   border-radius: 28px;
   padding: 28px;
@@ -5221,7 +5221,7 @@ textarea:focus {
   width: 54px;
   height: 54px;
   border-radius: 18px;
-  background: #ffffff;
+  background: var(--surface);
   display: grid;
   place-items: center;
   font-size: 24px;
@@ -5235,7 +5235,7 @@ textarea:focus {
 }
 
 .sample-card-helper {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px dashed #ffc7b6;
   border-radius: 20px;
   padding: 16px;
@@ -5251,7 +5251,7 @@ textarea:focus {
 }
 
 .sample-card-helper span {
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 999px;
   padding: 7px 11px;
@@ -5306,7 +5306,7 @@ textarea:focus {
   width: 58px;
   height: 58px;
   border-radius: 20px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 28px;
@@ -5325,7 +5325,7 @@ textarea:focus {
   grid-template-columns: 66px 1fr auto;
   gap: 14px;
   align-items: center;
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border: 1px solid #eef0f3;
   border-radius: 20px;
   padding: 14px;
@@ -5453,12 +5453,12 @@ textarea:focus {
 
 .delivery-dashboard-section {
   padding: 70px 7%;
-  background: linear-gradient(135deg, #f7f9fb, #fff7f3);
+  background: linear-gradient(135deg, var(--page-bg), var(--surface-accent));
   min-height: 80vh;
 }
 
 .delivery-hero-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 34px;
   padding: 44px;
   display: grid;
@@ -5514,7 +5514,7 @@ textarea:focus {
 }
 
 .delivery-profile-mini-card {
-  background: linear-gradient(135deg, #fff3ed, #ffffff);
+  background: linear-gradient(135deg, var(--surface-accent), var(--surface));
   border: 1px solid #ffe1d6;
   border-radius: 30px;
   padding: 28px;
@@ -5526,7 +5526,7 @@ textarea:focus {
   width: 70px;
   height: 70px;
   border-radius: 24px;
-  background: #ffffff;
+  background: var(--surface);
   display: grid;
   place-items: center;
   font-size: 34px;
@@ -5546,7 +5546,7 @@ textarea:focus {
 }
 
 .delivery-profile-row {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 18px;
   padding: 14px;
   margin-top: 12px;
@@ -5573,7 +5573,7 @@ textarea:focus {
 }
 
 .delivery-stat-card {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 28px;
   padding: 28px;
   border: 1px solid #eef0f3;
@@ -5589,7 +5589,7 @@ textarea:focus {
   top: -38px;
   width: 110px;
   height: 110px;
-  background: #fff1eb;
+  background: var(--surface-accent);
   border-radius: 50%;
 }
 
@@ -5597,7 +5597,7 @@ textarea:focus {
   width: 54px;
   height: 54px;
   border-radius: 18px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 24px;
@@ -5632,7 +5632,7 @@ textarea:focus {
 }
 
 .delivery-panel {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 34px;
   padding: 34px;
   border: 1px solid #eef0f3;
@@ -5662,7 +5662,7 @@ textarea:focus {
   width: 52px;
   height: 52px;
   border-radius: 18px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   font-size: 24px;
@@ -5670,7 +5670,7 @@ textarea:focus {
 }
 
 .current-delivery-card {
-  background: linear-gradient(135deg, #f9fafb, #ffffff);
+  background: linear-gradient(135deg, var(--surface-elevated), var(--surface));
   border: 1px solid #eef0f3;
   border-radius: 26px;
   padding: 26px;
@@ -5703,7 +5703,7 @@ textarea:focus {
 
 .current-delivery-info-grid div,
 .delivery-address-box {
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 18px;
   padding: 16px;
   border: 1px solid #eef0f3;
@@ -5735,7 +5735,7 @@ textarea:focus {
 }
 
 .delivery-summary-row {
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border: 1px solid #eef0f3;
   border-radius: 22px;
   padding: 18px;
@@ -5758,7 +5758,7 @@ textarea:focus {
 }
 
 .delivery-summary-row > span {
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 999px;
   padding: 10px 14px;
@@ -5767,7 +5767,7 @@ textarea:focus {
 }
 
 .delivery-empty-box {
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border: 1px dashed #dfe3e8;
   border-radius: 26px;
   padding: 34px;
@@ -5796,7 +5796,7 @@ textarea:focus {
 }
 
 .delivery-empty-mini {
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border-radius: 22px;
   padding: 24px;
   color: var(--muted);
@@ -5811,7 +5811,7 @@ textarea:focus {
 }
 
 .recent-delivery-row {
-  background: #f9fafb;
+  background: var(--surface-elevated);
   border: 1px solid #eef0f3;
   border-radius: 22px;
   padding: 18px 20px;
@@ -5882,7 +5882,7 @@ textarea:focus {
   min-height: 100vh;
   display: grid;
   grid-template-columns: 330px 1fr;
-  background: #f7f9fb;
+  background: var(--page-bg);
 }
 
 .delivery-sidebar {
@@ -6048,7 +6048,7 @@ textarea:focus {
 }
 
 .delivery-main-header {
-  background: #ffffff;
+  background: var(--surface);
   padding: 42px 54px;
   border-bottom: 1px solid #eef0f3;
   display: flex;
@@ -6080,7 +6080,7 @@ textarea:focus {
 }
 
 .delivery-header-profile {
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid #eef0f3;
   border-radius: 24px;
   padding: 12px 18px 12px 12px;
@@ -6629,7 +6629,7 @@ textarea:focus {
 }
 
 .order-delete-record-btn {
-  background: #fff0ea;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 16px;
   padding: 14px 22px;
@@ -6663,7 +6663,7 @@ textarea:focus {
   width: 56px;
   height: 56px;
   border-radius: 20px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid #eef0f3;
   box-shadow: 0 18px 38px rgba(21, 27, 38, 0.08);
   display: grid;
@@ -6676,7 +6676,7 @@ textarea:focus {
 
 .notification-bell-btn:hover {
   transform: translateY(-2px);
-  background: #fff3ed;
+  background: var(--surface-accent);
 }
 
 .notification-count {
@@ -6702,7 +6702,7 @@ textarea:focus {
   width: 390px;
   max-height: 520px;
   overflow-y: auto;
-  background: #ffffff;
+  background: var(--surface);
   border-radius: 28px;
   border: 1px solid #eef0f3;
   box-shadow: 0 28px 80px rgba(21, 27, 38, 0.22);
@@ -6733,7 +6733,7 @@ textarea:focus {
 }
 
 .notification-dropdown-header button {
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
   border-radius: 999px;
   padding: 8px 12px;
@@ -6752,13 +6752,13 @@ textarea:focus {
   gap: 13px;
   padding: 15px;
   border-radius: 20px;
-  background: #ffffff;
+  background: var(--surface);
   border: 1px solid transparent;
   margin-bottom: 10px;
 }
 
 .unread-notification {
-  background: #fff8f5;
+  background: var(--surface-accent);
   border-color: #ffd8ca;
 }
 
@@ -6766,7 +6766,7 @@ textarea:focus {
   width: 44px;
   height: 44px;
   border-radius: 16px;
-  background: #fff3ed;
+  background: var(--surface-accent);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -6805,7 +6805,7 @@ textarea:focus {
 }
 
 .notification-actions button {
-  background: #f4f5f7;
+  background: var(--surface-elevated);
   color: var(--dark);
   border-radius: 999px;
   padding: 7px 11px;
@@ -6815,7 +6815,7 @@ textarea:focus {
 }
 
 .notification-actions button:hover {
-  background: #fff3ed;
+  background: var(--surface-accent);
   color: var(--primary);
 }
 
@@ -6875,7 +6875,7 @@ textarea:focus {
 }
 
 .notification-clickable:hover {
-  background: #fff3ed;
+  background: var(--surface-accent);
   transform: translateY(-2px);
 }
 
@@ -6917,7 +6917,7 @@ textarea:focus {
 }
 
 .reject-delivery-icon {
-  background: #fff3ed !important;
+  background: var(--surface-accent) !important;
   color: var(--primary) !important;
 }
 
@@ -6927,7 +6927,7 @@ textarea:focus {
   margin: 20px 0 6px;
   padding: 16px;
   border-radius: 20px;
-  background: #f7f9fb;
+  background: var(--page-bg);
   border: 1px solid #eef0f3;
   text-align: left;
 }

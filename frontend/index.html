@@ -4,6 +4,21 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      try {
+        const mode = localStorage.getItem("quickbite-theme");
+        const selected = ["light", "dark", "system"].includes(mode) ? mode : "system";
+        const resolved = selected === "system" ? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") : selected;
+        document.documentElement.dataset.theme = resolved;
+        document.documentElement.dataset.themeMode = selected;
+        document.documentElement.style.colorScheme = resolved;
+      } catch {
+        const resolved = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = resolved;
+        document.documentElement.dataset.themeMode = "system";
+        document.documentElement.style.colorScheme = resolved;
+      }
+    </script>
     <title>frontend</title>
     <script>
       const apiBaseUrl = "%VITE_API_BASE_URL%";

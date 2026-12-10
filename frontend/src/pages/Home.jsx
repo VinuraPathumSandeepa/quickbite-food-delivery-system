@@ -6,6 +6,7 @@ import FoodCard from "../components/FoodCard";
 import LoadingSpinner from "../components/LoadingSpinner";
 import EmptyState from "../components/EmptyState";
 import { foodImageSource, handleFoodImageError } from "../utils/foodImage";
+import "./beyond-promo.css";
 
 function Home() {
   const [featuredFoods, setFeaturedFoods] = useState([]);
@@ -230,6 +231,20 @@ function Home() {
                 <h3>{collection.title}</h3>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="beyond-promo-section" aria-labelledby="beyond-promo-title">
+        <div className="beyond-promo">
+          <div className="beyond-promo-copy">
+            <span className="beyond-promo-eyebrow">BEYOND THE BITE <i aria-hidden="true" /></span>
+            <h2 id="beyond-promo-title">Every layer. Every flavour. Every moment.</h2>
+            <p>Discover food from a different perspective.</p>
+            <Link to="/beyond-the-bite" className="beyond-promo-link">Explore the Experience <span aria-hidden="true">↗</span></Link>
+          </div>
+          <div className="beyond-promo-visual" aria-hidden="true">
+            <img src="/beyond-the-bite/frames/frame-000.webp" alt="" loading="lazy" decoding="async" fetchPriority="low" width="1280" height="720" />
           </div>
         </div>
       </section>

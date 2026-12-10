@@ -24,6 +24,7 @@ const AdminOrders = lazy(() => import("./pages/AdminOrders"));
 const DeliveryDashboard = lazy(() => import("./pages/DeliveryDashboard"));
 const DeliveryAssignedOrders = lazy(() => import("./pages/DeliveryAssignedOrders"));
 const DeliveryCompletedOrders = lazy(() => import("./pages/DeliveryCompletedOrders"));
+const BeyondTheBite = lazy(() => import("./pages/BeyondTheBite"));
 
 function App() {
   return (
@@ -34,6 +35,7 @@ function App() {
       <Route path="/menu" element={<Menu />} />
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/beyond-the-bite" element={<BeyondTheBite />} />
 
       {/* Footer Resource Pages */}
       <Route path="/careers" element={<Careers />} />
