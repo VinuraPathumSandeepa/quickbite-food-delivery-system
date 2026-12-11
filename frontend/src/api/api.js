@@ -8,7 +8,7 @@ const api = axios.create({
 
 api.interceptors.request.use((config) => {
   const authorization = getAuthorizationHeader();
-  if (authorization) config.headers.Authorization = authorization;
+  if (authorization && !config.headers.Authorization) config.headers.Authorization = authorization;
   return config;
 });
 

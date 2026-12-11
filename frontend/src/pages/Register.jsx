@@ -3,6 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Icon from "../components/Icon";
 import AuthCommercial from "../components/AuthCommercial";
+import ProfileImagePicker from "../components/ProfileImagePicker";
+import api from "../api/api";
+import { cropProfilePhoto } from "../utils/cropProfilePhoto";
 import { useAuth } from "../context/AuthContext";
 import {
   getBackendFieldErrors,
@@ -43,6 +46,8 @@ function Register() {
   const [successMessage, setSuccessMessage] = useState("");
   const [registering, setRegistering] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+  const [selection, setSelection] = useState(null);
+  const [registered, setRegistered] = useState(false);
 
   const handleChange = (e) => {
     setFormData((previous) => ({
@@ -59,6 +64,7 @@ function Register() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (registered) return;
     setErrorMessage("");
     setSuccessMessage("");
     const validationErrors = validateRegisterForm(formData);
@@ -80,11 +86,31 @@ function Register() {
 
     try {
       setRegistering(true);
-      await registerUser(registerPayload);
-      setSuccessMessage("Account created successfully. Please login.");
+      const created = await registerUser(registerPayload);
+      setRegistered(true);
+      let customizationFailed = false;
+      if (selection) {
+        try {
+          const login = await api.post("/auth/login", { email: formData.email, password: formData.password });
+          const authorization = `Bearer ${login.data.accessToken}`;
+          if (selection.type === "avatar") {
+            await api.put(`/users/${created.id}/avatar`, { avatarId: selection.id }, { headers: { Authorization: authorization } });
+          } else {
+            const cropped = await cropProfilePhoto(selection.file, selection.x, selection.y);
+            const multipart = new FormData();
+            multipart.append("photo", cropped);
+            await api.put(`/users/${created.id}/photo`, multipart, { headers: { Authorization: authorization, "Content-Type": "multipart/form-data" } });
+          }
+        } catch {
+          customizationFailed = true;
+        }
+      }
+      setSuccessMessage(customizationFailed
+        ? "Account created. Your photo or avatar could not be saved; you can retry from My Profile after login."
+        : "Account created successfully. Please login.");
       setTimeout(() => {
         navigate("/login");
-      }, 1000);
+      }, customizationFailed ? 4000 : 1200);
     } catch (error) {
       const backendErrors = getBackendFieldErrors(error);
       if (Object.keys(backendErrors).length > 0) {
@@ -166,7 +192,9 @@ function Register() {
                 {formData.role === "DELIVERY" && deliveryFields.map(renderField)}
               </div>
 
-              <button type="submit" className="full-btn login-submit register-submit" disabled={registering} aria-busy={registering}>
+              <ProfileImagePicker value={selection} onChange={setSelection} onError={setErrorMessage} label="Profile image (optional)" />
+
+              <button type="submit" className="full-btn login-submit register-submit" disabled={registering || registered} aria-busy={registering}>
                 {registering ? "Creating Account..." : "Create Account"}
               </button>
               <p className="auth-bottom-text">Already have an account? <Link to="/login">Login</Link></p>
