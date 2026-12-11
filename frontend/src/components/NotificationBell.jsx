@@ -25,6 +25,12 @@ function NotificationBell() {
   const bellRef = useRef(null);
   const closeRef = useRef(null);
 
+  useEffect(() => {
+    const openFromAccount = () => setOpen(true);
+    window.addEventListener("quickbite:open-notifications", openFromAccount);
+    return () => window.removeEventListener("quickbite:open-notifications", openFromAccount);
+  }, []);
+
   const loadNotifications = useCallback(async () => {
     if (!userId) return;
     setLoading(true);

@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
 import api from "../api/api";
 import Icon from "./Icon";
 import NotificationBell from "./NotificationBell";
 import ThemeSelector from "./ThemeSelector";
+import ProfileAvatar from "./ProfileAvatar";
+import AccountDrawer from "./AccountDrawer";
 
 const linksByRole = {
   guest: [{ path: "/", label: "Home", icon: "home" }, { path: "/menu", label: "Menu", icon: "menu" }, { path: "/login", label: "Login", icon: "login", mobileOnly: true }, { path: "/register", label: "Join", icon: "plus", mobileOnly: true }],
@@ -18,9 +20,11 @@ function Navbar() {
   const navigate = useNavigate();
   const location = useLocation();
   const [cartCount, setCartCount] = useState(0);
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const menuRef = useRef(null);
+  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
   const links = linksByRole[currentUser?.role || "guest"] || linksByRole.guest;
-  const initials = currentUser?.fullName?.trim().split(/\s+/).map((part) => part[0]).filter(Boolean);
-  const displayInitials = initials?.length ? `${initials[0]}${initials.length > 1 ? initials.at(-1) : ""}`.toUpperCase() : "U";
+
 
   useEffect(() => {
     if (currentUser?.role !== "CUSTOMER") return undefined;
@@ -64,11 +68,11 @@ function Navbar() {
           <>
             {currentUser.role === "CUSTOMER" && <NotificationBell />}
             <button type="button" className="user-profile-chip" onClick={() => navigate("/profile")} aria-label={`View profile for ${currentUser.fullName}`}>
-              <span className="profile-avatar">{displayInitials}</span>
+              <ProfileAvatar name={currentUser.fullName} className="profile-avatar" />
               <span className="profile-text"><strong>{currentUser.fullName}</strong><span>{currentUser.role === "DELIVERY" ? "Delivery Person" : currentUser.role === "ADMIN" ? "Admin" : "Customer"}</span></span>
             </button>
-            {currentUser.role === "CUSTOMER" && <button type="button" className="account-menu-trigger" aria-label="Open account" onClick={() => navigate("/profile")}><Icon name="bars" size={20} /></button>}
-            <button type="button" className="solid-btn nav-logout" onClick={handleLogout}>Logout</button>
+            {currentUser.role === "CUSTOMER" && <button type="button" className="account-menu-trigger" aria-label="Open account menu" aria-expanded={drawerOpen} aria-haspopup="dialog" ref={menuRef} onClick={() => setDrawerOpen(true)}><Icon name="bars" size={20} /></button>}
+            {currentUser.role !== "CUSTOMER" && <button type="button" className="solid-btn nav-logout" onClick={handleLogout}>Logout</button>}
           </>
         ) : (
           <>
@@ -77,6 +81,7 @@ function Navbar() {
           </>
         )}
       </div>
+      {currentUser?.role === "CUSTOMER" && <AccountDrawer open={drawerOpen} onClose={closeDrawer} triggerRef={menuRef} />}
     </header>
   );
 }

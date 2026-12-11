@@ -11,6 +11,7 @@ import "./feedback.css";
 import "./login.css";
 import "./theme.css";
 import "./profile-image.css";
+import "./account.css";
 import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(

@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import api from "../api/api";
 import { clearSession, isValidUser, readStoredSession, saveSession } from "./session";
 
@@ -7,6 +7,41 @@ const AuthContext = createContext();
 export function AuthProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null);
   const [authReady, setAuthReady] = useState(false);
+  const [appearance, setAppearance] = useState(null);
+  const [photoUrl, setPhotoUrl] = useState(null);
+  const [appearanceRevision, setAppearanceRevision] = useState(0);
+  const photoUrlRef = useRef(null);
+
+  const clearAppearance = useCallback(() => {
+    if (photoUrlRef.current) URL.revokeObjectURL(photoUrlRef.current);
+    photoUrlRef.current = null;
+    setPhotoUrl(null);
+    setAppearance(null);
+  }, []);
+
+  useEffect(() => {
+    if (!currentUser?.id) return undefined;
+    let active = true;
+    const loadAppearance = async () => {
+      try {
+        const response = await api.get(`/users/${currentUser.id}/appearance`);
+        let nextUrl = null;
+        if (response.data.hasPhoto) {
+          const photo = await api.get(`/users/${currentUser.id}/photo`, { responseType: "blob" });
+          nextUrl = URL.createObjectURL(photo.data);
+        }
+        if (!active) { if (nextUrl) URL.revokeObjectURL(nextUrl); return; }
+        if (photoUrlRef.current) URL.revokeObjectURL(photoUrlRef.current);
+        photoUrlRef.current = nextUrl;
+        setPhotoUrl(nextUrl);
+        setAppearance(response.data);
+      } catch {
+        if (active) { clearAppearance(); }
+      }
+    };
+    void loadAppearance();
+    return () => { active = false; };
+  }, [currentUser?.id, appearanceRevision, clearAppearance]);
 
   useEffect(() => {
     let active = true;
@@ -23,12 +58,12 @@ export function AuthProvider({ children }) {
         if (active) setCurrentUser(response.data);
       } catch {
         clearSession();
-        if (active) setCurrentUser(null);
+        if (active) { clearAppearance(); setCurrentUser(null); }
       } finally {
         if (active) setAuthReady(true);
       }
     };
-    const expire = () => { setCurrentUser(null); setAuthReady(true); };
+    const expire = () => { clearAppearance(); setCurrentUser(null); setAuthReady(true); };
     const pageShow = (event) => { if (event.persisted) void restore(); };
     window.addEventListener("quickbite:session-expired", expire);
     window.addEventListener("pageshow", pageShow);
@@ -38,7 +73,7 @@ export function AuthProvider({ children }) {
       window.removeEventListener("quickbite:session-expired", expire);
       window.removeEventListener("pageshow", pageShow);
     };
-  }, []);
+  }, [clearAppearance]);
 
   useEffect(() => {
     if (!currentUser) return undefined;
@@ -56,6 +91,7 @@ export function AuthProvider({ children }) {
   const loginUser = async (email, password) => {
     const response = await api.post("/auth/login", { email, password });
     const user = saveSession(response.data);
+    clearAppearance();
     setCurrentUser(user);
     setAuthReady(true);
     return user;
@@ -70,11 +106,12 @@ export function AuthProvider({ children }) {
     setCurrentUser(user);
   };
 
-  const logoutUser = () => { clearSession(); setCurrentUser(null); };
+  const logoutUser = () => { clearSession(); clearAppearance(); setCurrentUser(null); };
+  const refreshAppearance = () => setAppearanceRevision((value) => value + 1);
 
   return (
     <AuthContext.Provider value={{ currentUser, authReady, registerUser, loginUser,
-      updateCurrentUser, logoutUser, isLoggedIn: !!currentUser }}>
+      updateCurrentUser, logoutUser, appearance, photoUrl, refreshAppearance, isLoggedIn: !!currentUser }}>
       {children}
     </AuthContext.Provider>
   );
