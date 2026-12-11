@@ -17,3 +17,10 @@
 .profile-crop-controls label { display: grid; gap: 3px; color: var(--muted); font-size: 11px; }
 .profile-crop-controls input { width: 100%; accent-color: var(--primary); }
 .profile-avatar img, .pro-profile-avatar img { width: 100%; height: 100%; border-radius: inherit; object-fit: cover; }
+.profile-appearance-card { margin-bottom: 20px; padding: clamp(18px, 3vw, 28px); border: 1px solid var(--border); border-radius: 18px; background: var(--surface); box-shadow: var(--shadow); }
+.profile-appearance-card h2 { margin: 0 0 6px; color: var(--heading); font-size: 22px; }
+.profile-appearance-card > p { margin: 0; color: var(--muted); font-size: 14px; }
+.profile-appearance-card .profile-image-picker { margin: 18px 0; }
+.profile-appearance-card :is(.error-box,.success-box) { margin-top: 12px; }
+.profile-image-save-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.profile-image-save-actions .full-btn { min-height: 42px; width: auto; padding: 9px 18px; }

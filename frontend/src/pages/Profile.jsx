@@ -6,6 +6,9 @@ import PageHeader from "../components/PageHeader";
 import AdminLayout from "../components/AdminLayout";
 import DeliveryLayout from "../components/DeliveryLayout";
 import LoadingSpinner from "../components/LoadingSpinner";
+import ProfileAvatar from "../components/ProfileAvatar";
+import ProfileImagePicker from "../components/ProfileImagePicker";
+import { cropProfilePhoto } from "../utils/cropProfilePhoto";
 import { useAuth } from "../context/AuthContext";
 import {
   getBackendFieldErrors,
@@ -14,7 +17,7 @@ import {
 } from "../utils/validation";
 
 function Profile() {
-  const { currentUser, updateCurrentUser } = useAuth();
+  const { currentUser, updateCurrentUser, appearance, photoUrl, refreshAppearance } = useAuth();
   const userId = currentUser?.id;
 
   const [formData, setFormData] = useState({
@@ -32,6 +35,10 @@ function Profile() {
   const [messageType, setMessageType] = useState("success");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [imageSelection, setImageSelection] = useState(null);
+  const [imageSaving, setImageSaving] = useState(false);
+  const [imageMessage, setImageMessage] = useState("");
+  const [imageError, setImageError] = useState("");
 
   const loadProfile = useCallback(async () => {
     try {
@@ -62,20 +69,6 @@ function Profile() {
   useEffect(() => {
     if (userId) void Promise.resolve().then(loadProfile);
   }, [userId, loadProfile]);
-
-  const getInitials = (name) => {
-    if (!name) return "U";
-
-    const parts = name.trim().split(" ");
-
-    if (parts.length === 1) {
-      return parts[0].charAt(0).toUpperCase();
-    }
-
-    return (
-      parts[0].charAt(0) + parts[parts.length - 1].charAt(0)
-    ).toUpperCase();
-  };
 
   const formatRole = (role) => {
     if (role === "CUSTOMER") return "Customer";
@@ -153,6 +146,32 @@ function Profile() {
       }
     } finally {
       setSaving(false);
+    }
+  };
+
+  const saveImage = async (selection = imageSelection) => {
+    if (!selection) return;
+    setImageSaving(true);
+    setImageError("");
+    setImageMessage("");
+    try {
+      if (selection.type === "photo") {
+        const cropped = await cropProfilePhoto(selection.file, selection.x, selection.y);
+        const multipart = new FormData();
+        multipart.append("photo", cropped);
+        await api.put(`/users/${userId}/photo`, multipart, { headers: { "Content-Type": "multipart/form-data" } });
+      } else if (selection.type === "avatar") {
+        await api.put(`/users/${userId}/avatar`, { avatarId: selection.id });
+      } else {
+        await api.delete(`/users/${userId}/appearance`);
+      }
+      refreshAppearance();
+      setImageSelection(null);
+      setImageMessage("Profile image updated.");
+    } catch (error) {
+      setImageError(safeCustomerMessage(error, "Couldn't save your image. Please try again."));
+    } finally {
+      setImageSaving(false);
     }
   };
 
@@ -258,9 +277,7 @@ function Profile() {
         <div className="pro-profile-grid">
           <aside className="pro-profile-sidebar">
             <div className="pro-profile-card">
-              <div className="pro-profile-avatar">
-                {getInitials(formData.fullName)}
-              </div>
+              <ProfileAvatar name={formData.fullName} className="pro-profile-avatar" />
 
               <h2>{formData.fullName}</h2>
               <p>{formData.email}</p>
@@ -325,6 +342,20 @@ function Profile() {
           </aside>
 
           <div className="pro-profile-main">
+            <section className="profile-appearance-card" aria-label="Profile image settings">
+              <h2>Profile image</h2>
+              <p>Your current photo or avatar appears in your account menu and profile.</p>
+              <ProfileImagePicker key={appearance?.imageVersion ?? 0} value={imageSelection} onChange={setImageSelection} onError={setImageError}
+                currentAvatarId={appearance?.avatarId}
+                currentLabel={appearance?.hasPhoto && photoUrl ? "Current: uploaded photo" : appearance?.avatarId ? "Current: illustrated avatar" : "Current: initials"}
+                resetValue={{ type: "default" }} />
+              {imageError && <div className="error-box" role="alert">{imageError}</div>}
+              {imageMessage && <div className="success-box" role="status">{imageMessage}</div>}
+              <div className="profile-image-save-actions">
+                <button type="button" className="full-btn" onClick={() => void saveImage()} disabled={imageSaving || !imageSelection}>{imageSaving ? "Saving image..." : "Save image"}</button>
+                {appearance?.hasPhoto && <button type="button" className="profile-image-reset" onClick={() => void saveImage({ type: "default" })} disabled={imageSaving}>Remove current photo</button>}
+              </div>
+            </section>
             <div className="pro-profile-header-card">
               <div>
                 <p className="profile-kicker">Profile Settings</p>

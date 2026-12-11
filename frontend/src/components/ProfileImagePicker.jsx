@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 const avatars = Array.from({ length: 8 }, (_, index) => `avatar-${String(index + 1).padStart(2, "0")}`);
 
-export default function ProfileImagePicker({ value, onChange, onError, label = "Choose your look" }) {
+export default function ProfileImagePicker({ value, onChange, onError, label = "Choose your look", currentAvatarId, currentLabel, resetValue = null }) {
   const [previewUrl, setPreviewUrl] = useState(null);
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
 
@@ -23,15 +23,15 @@ export default function ProfileImagePicker({ value, onChange, onError, label = "
     <legend>{label}</legend>
     <p>Optional. Choose an illustration or crop your own photo. You can change it later.</p>
     <div className="profile-image-options" role="group" aria-label="Profile appearance">
-      {avatars.map((id) => <button type="button" key={id} className={`avatar-option ${value?.type === "avatar" && value.id === id ? "selected" : ""}`}
-        aria-label={`Select illustrated avatar ${Number(id.slice(-2))}`} aria-pressed={value?.type === "avatar" && value.id === id}
+      {avatars.map((id) => <button type="button" key={id} className={`avatar-option ${(value?.type === "avatar" ? value.id === id : !value && currentAvatarId === id) ? "selected" : ""}`}
+        aria-label={`Select illustrated avatar ${Number(id.slice(-2))}`} aria-pressed={value?.type === "avatar" ? value.id === id : !value && currentAvatarId === id}
         onClick={() => { onError?.(""); setPreviewUrl(null); onChange({ type: "avatar", id }); }}>
         <img src={`/avatars/${id}.svg`} alt="" loading="lazy" />
       </button>)}
     </div>
     <div className="profile-image-actions">
       <label className="profile-photo-upload">Upload photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={chooseFile} /></label>
-      <button type="button" className="profile-image-reset" onClick={() => { setPreviewUrl(null); onChange(null); onError?.(""); }}>Use initials</button>
+      <button type="button" className="profile-image-reset" onClick={() => { setPreviewUrl(null); onChange(resetValue); onError?.(""); }}>Use initials</button>
     </div>
     {value?.type === "photo" && previewUrl && <div className="profile-crop-row">
       <img className="profile-crop-preview" src={previewUrl} alt="Square crop preview" style={{ objectPosition: `${value.x}% ${value.y}%` }} />
@@ -40,6 +40,7 @@ export default function ProfileImagePicker({ value, onChange, onError, label = "
         <label>Move up or down<input type="range" min="0" max="100" value={value.y} onChange={(event) => onChange({ ...value, y: Number(event.target.value) })} /></label>
       </div>
     </div>}
-    {!value && <span className="profile-image-hint">Default: your initials</span>}
+    {!value && <span className="profile-image-hint">{currentLabel || "Default: your initials"}</span>}
+    {value?.type === "default" && <span className="profile-image-hint">Initials selected. Save to apply.</span>}
   </fieldset>;
 }
