@@ -2,12 +2,19 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useTheme } from "../context/ThemeContext";
 import Icon from "./Icon";
 import ProfileAvatar from "./ProfileAvatar";
-import ThemeSelector from "./ThemeSelector";
+
+const modes = [
+  { value: "light", label: "Light Mode", icon: "sun" },
+  { value: "dark", label: "Dark Mode", icon: "moon" },
+  { value: "system", label: "System Mode", icon: "monitor" },
+];
 
 export default function AccountDrawer({ open, onClose, triggerRef }) {
   const { currentUser, logoutUser } = useAuth();
+  const { mode, selectMode } = useTheme();
   const navigate = useNavigate();
   const [view, setView] = useState("menu");
   const drawerRef = useRef(null);
@@ -50,7 +57,7 @@ export default function AccountDrawer({ open, onClose, triggerRef }) {
     <button type="button" className="account-drawer-overlay" onClick={close} aria-label="Close account menu" tabIndex={-1} />
     <aside className="account-drawer" role="dialog" aria-modal="true" aria-label="Account menu" ref={drawerRef}>
       <div className="account-drawer-top">
-        {view === "settings" ? <button type="button" className="account-back" onClick={() => setView("menu")}>← Account</button> : <span className="account-drawer-kicker">YOUR ACCOUNT</span>}
+        {view !== "menu" ? <button type="button" className="account-back" onClick={() => setView(view === "appearance" ? "settings" : "menu")}>← {view === "appearance" ? "Settings" : "Account"}</button> : <span className="account-drawer-kicker">YOUR ACCOUNT</span>}
         <button type="button" className="account-drawer-close" onClick={close} ref={closeRef} aria-label="Close account menu"><Icon name="close" size={20} /></button>
       </div>
       {view === "menu" ? <>
@@ -65,10 +72,17 @@ export default function AccountDrawer({ open, onClose, triggerRef }) {
           <button type="button" onClick={() => setView("settings")}><Icon name="settings" /> Settings</button>
         </nav>
         <button type="button" className="account-drawer-logout" onClick={logout}><Icon name="logout" /> Logout</button>
-      </> : <div className="account-settings">
+      </> : view === "settings" ? <div className="account-settings">
         <h2>Settings</h2>
-        <p>Appearance</p>
-        <ThemeSelector />
+        <button type="button" className="account-settings-entry" onClick={() => setView("appearance")}><Icon name="sun" /> <span><strong>Appearance</strong><small>{modes.find((choice) => choice.value === mode)?.label}</small></span><span aria-hidden="true">›</span></button>
+      </div> : <div className="account-settings">
+        <h2>Appearance</h2>
+        <p>Choose how QuickBite looks on this device.</p>
+        <div className="account-theme-modes" role="group" aria-label="Appearance mode">
+          {modes.map((choice) => <button type="button" key={choice.value} aria-pressed={mode === choice.value} onClick={() => selectMode(choice.value)}>
+            <Icon name={choice.icon} /><span>{choice.label}</span><span aria-hidden="true">{mode === choice.value ? "✓" : ""}</span>
+          </button>)}
+        </div>
       </div>}
     </aside>
   </div>, document.body);

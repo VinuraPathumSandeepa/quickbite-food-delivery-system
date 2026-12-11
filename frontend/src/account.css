@@ -21,6 +21,13 @@
 .account-drawer-logout { margin-top: auto; border-top: 1px solid var(--border); border-radius: 0; color: var(--primary-dark); cursor: pointer; }
 .account-settings h2 { margin: 0 0 16px; color: var(--heading); font-size: 26px; }
 .account-settings p { color: var(--muted); }
+.account-settings-entry, .account-theme-modes button { display: flex; align-items: center; gap: 13px; width: 100%; min-height: 58px; margin-top: 12px; padding: 11px 14px; border: 1px solid var(--border); border-radius: 13px; background: var(--surface-elevated); color: var(--text); text-align: left; cursor: pointer; }
+.account-settings-entry svg, .account-theme-modes svg { flex: none; color: var(--primary-dark); }
+.account-settings-entry > span:nth-child(2) { display: grid; gap: 3px; flex: 1; }
+.account-settings-entry small { color: var(--muted); }
+.account-theme-modes button { font-weight: 800; }
+.account-theme-modes button span:nth-child(2) { flex: 1; }
+.account-theme-modes button[aria-pressed="true"] { border-color: var(--primary); background: var(--surface-accent); box-shadow: var(--focus-ring); }
 .account-drawer :is(button,a):focus-visible { outline: 2px solid var(--primary-dark); outline-offset: 2px; }
 @media (max-width: 430px) { .account-drawer { width: min(100vw, 360px); padding: 18px 18px calc(18px + env(safe-area-inset-bottom)); } }
 @media (prefers-reduced-motion: reduce) { .account-drawer { animation: none; } }

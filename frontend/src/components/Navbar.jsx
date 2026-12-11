@@ -63,7 +63,7 @@ function Navbar() {
 
       <div className="nav-actions">
         {!currentUser && <span className="nav-divider" aria-hidden="true" />}
-        <ThemeSelector />
+        {currentUser?.role !== "CUSTOMER" && <ThemeSelector />}
         {currentUser ? (
           <>
             {currentUser.role === "CUSTOMER" && <NotificationBell />}
