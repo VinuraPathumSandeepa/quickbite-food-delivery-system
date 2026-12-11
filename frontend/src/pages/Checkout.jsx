@@ -184,6 +184,7 @@ function Checkout() {
       });
 
       const order = orderResponse.data;
+      window.dispatchEvent(new Event("quickbite:cart-changed"));
 
       const paymentResponse = await api.post(`/payments/order/${order.id}/pay`, {
         paymentMethod: formData.paymentMethod,

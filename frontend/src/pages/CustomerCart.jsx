@@ -86,6 +86,7 @@ function CustomerCart() {
       });
 
       await loadCart();
+      window.dispatchEvent(new Event("quickbite:cart-changed"));
     } catch (error) {
       showToast({
         type: "error",
@@ -118,6 +119,7 @@ function CustomerCart() {
       setCartItems((previous) =>
         previous.filter((item) => item.id !== itemToRemove.id)
       );
+      window.dispatchEvent(new Event("quickbite:cart-changed"));
 
       showToast({
         type: "success",

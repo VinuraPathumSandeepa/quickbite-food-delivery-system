@@ -64,6 +64,7 @@ function FoodCard({ food }) {
         foodItemId: food.id,
         quantity: 1,
       });
+      window.dispatchEvent(new Event("quickbite:cart-changed"));
 
       showToast({
         type: "success",

@@ -1,12 +1,14 @@
-import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import api from "../api/api";
 import Icon from "./Icon";
 import NotificationBell from "./NotificationBell";
 import ThemeSelector from "./ThemeSelector";
 
 const linksByRole = {
   guest: [{ path: "/", label: "Home", icon: "home" }, { path: "/menu", label: "Menu", icon: "menu" }, { path: "/login", label: "Login", icon: "login", mobileOnly: true }, { path: "/register", label: "Join", icon: "plus", mobileOnly: true }],
-  CUSTOMER: [{ path: "/", label: "Home", icon: "home" }, { path: "/menu", label: "Menu", icon: "menu" }, { path: "/customer/cart", label: "Cart", icon: "cart" }, { path: "/customer/orders", label: "Orders", icon: "orders" }, { path: "/profile", label: "Profile", icon: "user", mobileOnly: true }],
+  CUSTOMER: [{ path: "/", label: "Home", icon: "home" }, { path: "/menu", label: "Menu", icon: "menu" }, { path: "/customer/cart", label: "Cart", icon: "cart" }, { path: "/customer/orders", label: "Orders", icon: "orders", mobileOnly: true }, { path: "/profile", label: "Profile", icon: "user", mobileOnly: true }],
   ADMIN: [{ path: "/", label: "Home", icon: "home" }, { path: "/menu", label: "Menu", icon: "menu" }, { path: "/admin/dashboard", label: "Admin Panel", icon: "dashboard" }, { path: "/profile", label: "Profile", icon: "user", mobileOnly: true }],
   DELIVERY: [{ path: "/delivery/dashboard", label: "Dashboard", icon: "dashboard" }, { path: "/delivery/assigned-orders", label: "Assigned", icon: "delivery" }, { path: "/delivery/completed-orders", label: "Completed", icon: "check" }, { path: "/profile", label: "Profile", icon: "user", mobileOnly: true }],
 };
@@ -14,9 +16,25 @@ const linksByRole = {
 function Navbar() {
   const { currentUser, logoutUser } = useAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const [cartCount, setCartCount] = useState(0);
   const links = linksByRole[currentUser?.role || "guest"] || linksByRole.guest;
   const initials = currentUser?.fullName?.trim().split(/\s+/).map((part) => part[0]).filter(Boolean);
   const displayInitials = initials?.length ? `${initials[0]}${initials.length > 1 ? initials.at(-1) : ""}`.toUpperCase() : "U";
+
+  useEffect(() => {
+    if (currentUser?.role !== "CUSTOMER") return undefined;
+    let active = true;
+    const refresh = async () => {
+      try {
+        const response = await api.get(`/cart/${currentUser.id}`);
+        if (active) setCartCount(Array.isArray(response.data) ? response.data.reduce((total, item) => total + Number(item.quantity || 0), 0) : 0);
+      } catch { if (active) setCartCount(0); }
+    };
+    void refresh();
+    window.addEventListener("quickbite:cart-changed", refresh);
+    return () => { active = false; window.removeEventListener("quickbite:cart-changed", refresh); };
+  }, [currentUser?.id, currentUser?.role, location.pathname]);
 
   const handleLogout = () => {
     logoutUser();
@@ -34,12 +52,13 @@ function Navbar() {
         {links.map((link) => (
           <NavLink key={link.path} to={link.path} end={link.path === "/"} className={({ isActive }) => `nav-link${isActive ? " active-nav-link" : ""}${link.mobileOnly ? " mobile-only-nav-link" : ""}`}>
             <Icon name={link.icon} size={20} className="nav-link-icon" />
-            <span>{link.label}</span>
+            <span>{link.label}{link.icon === "cart" && cartCount > 0 && <span className="nav-cart-count" aria-label={`${cartCount} items in cart`}>{cartCount > 99 ? "99+" : cartCount}</span>}</span>
           </NavLink>
         ))}
       </nav>
 
       <div className="nav-actions">
+        {!currentUser && <span className="nav-divider" aria-hidden="true" />}
         <ThemeSelector />
         {currentUser ? (
           <>
@@ -48,6 +67,7 @@ function Navbar() {
               <span className="profile-avatar">{displayInitials}</span>
               <span className="profile-text"><strong>{currentUser.fullName}</strong><span>{currentUser.role === "DELIVERY" ? "Delivery Person" : currentUser.role === "ADMIN" ? "Admin" : "Customer"}</span></span>
             </button>
+            {currentUser.role === "CUSTOMER" && <button type="button" className="account-menu-trigger" aria-label="Open account" onClick={() => navigate("/profile")}><Icon name="bars" size={20} /></button>}
             <button type="button" className="solid-btn nav-logout" onClick={handleLogout}>Logout</button>
           </>
         ) : (
