@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import NotificationBell from "./NotificationBell";
 import Icon from "./Icon";
 import ThemeSelector from "./ThemeSelector";
+import ProfileAvatar from "./ProfileAvatar";
 
 function DeliveryLayout({ title, subtitle, children }) {
   const { currentUser, logoutUser } = useAuth();
@@ -36,20 +37,6 @@ function DeliveryLayout({ title, subtitle, children }) {
     logoutUser();
   };
 
-  const getInitials = (name) => {
-    if (!name) return "D";
-
-    const parts = name.trim().split(" ");
-
-    if (parts.length === 1) {
-      return parts[0].charAt(0).toUpperCase();
-    }
-
-    return (
-      parts[0].charAt(0) + parts[parts.length - 1].charAt(0)
-    ).toUpperCase();
-  };
-
   return (
     <div className="delivery-layout-page">
       <aside className="delivery-sidebar">
@@ -59,9 +46,7 @@ function DeliveryLayout({ title, subtitle, children }) {
         </div>
 
         <div className="delivery-sidebar-profile">
-          <div className="delivery-sidebar-avatar">
-            {getInitials(currentUser?.fullName)}
-          </div>
+          <ProfileAvatar name={currentUser?.fullName} className="delivery-sidebar-avatar" />
 
           <div>
             <strong>{currentUser?.fullName || "Delivery Person"}</strong>
@@ -119,9 +104,7 @@ function DeliveryLayout({ title, subtitle, children }) {
               className="delivery-header-profile"
               onClick={() => navigate("/profile")}
             >
-              <div className="delivery-header-avatar">
-                {getInitials(currentUser?.fullName)}
-              </div>
+              <ProfileAvatar name={currentUser?.fullName} className="delivery-header-avatar" />
 
               <div>
                 <strong>{currentUser?.fullName || "Delivery"}</strong>

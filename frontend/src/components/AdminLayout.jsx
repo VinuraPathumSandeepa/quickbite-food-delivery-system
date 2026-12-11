@@ -3,6 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import NotificationBell from "./NotificationBell";
 import Icon from "./Icon";
 import ThemeSelector from "./ThemeSelector";
+import ProfileAvatar from "./ProfileAvatar";
 
 function AdminLayout({ title, subtitle, children }) {
   const { currentUser, logoutUser } = useAuth();
@@ -46,20 +47,6 @@ function AdminLayout({ title, subtitle, children }) {
     logoutUser();
   };
 
-  const getInitials = (name) => {
-    if (!name) return "A";
-
-    const parts = name.trim().split(" ");
-
-    if (parts.length === 1) {
-      return parts[0].charAt(0).toUpperCase();
-    }
-
-    return (
-      parts[0].charAt(0) + parts[parts.length - 1].charAt(0)
-    ).toUpperCase();
-  };
-
   return (
     <div className="admin-layout-page">
       <aside className="admin-sidebar">
@@ -72,9 +59,7 @@ function AdminLayout({ title, subtitle, children }) {
         </button>
 
         <div className="admin-sidebar-profile">
-          <div className="admin-sidebar-avatar">
-            {getInitials(currentUser?.fullName)}
-          </div>
+          <ProfileAvatar name={currentUser?.fullName} className="admin-sidebar-avatar" />
 
           <div>
             <strong>{currentUser?.fullName || "Admin User"}</strong>
@@ -143,9 +128,7 @@ function AdminLayout({ title, subtitle, children }) {
               className="admin-header-profile"
               onClick={() => navigate("/profile")}
             >
-              <div className="admin-header-avatar">
-                {getInitials(currentUser?.fullName)}
-              </div>
+              <ProfileAvatar name={currentUser?.fullName} className="admin-header-avatar" />
 
               <div>
                 <strong>{currentUser?.fullName || "Admin"}</strong>

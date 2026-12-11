@@ -39,8 +39,8 @@ public class UserController {
     }
 
     @GetMapping("/{userId}/appearance")
-    public ProfileAppearanceResponse appearance(@PathVariable Long userId) {
-        return profileMediaService.appearance(userId);
+    public ResponseEntity<ProfileAppearanceResponse> appearance(@PathVariable Long userId) {
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(profileMediaService.appearance(userId));
     }
 
     @GetMapping("/{userId}/photo")

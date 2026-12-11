@@ -81,7 +81,13 @@ class ProfileMediaIntegrationTests {
         mvc.perform(get(root + "/appearance")).andExpect(status().isUnauthorized());
         mvc.perform(get(root + "/appearance").header("Authorization", "Bearer " + other.token())).andExpect(status().isForbidden());
         mvc.perform(get(root + "/appearance").header("Authorization", "Bearer " + owner.token()))
-                .andExpect(jsonPath("$.hasPhoto").value(false));
+                .andExpect(jsonPath("$.hasPhoto").value(false))
+                .andExpect(header().string("Cache-Control", "no-store"));
+        mvc.perform(put(root + "/profile").header("Authorization", "Bearer " + other.token())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(json.writeValueAsString(Map.of("fullName", "Wrong Owner", "email", "wrong@example.test",
+                                "phone", "0771234567", "address", "Test Street"))))
+                .andExpect(status().isForbidden());
         var request = multipart(root + "/photo")
                 .file(new MockMultipartFile("photo", "portrait.jpg", "image/jpeg", jpeg(800, 600)))
                 .with(r -> { r.setMethod("PUT"); return r; });
@@ -104,6 +110,9 @@ class ProfileMediaIntegrationTests {
         mvc.perform(put(root + "/avatar").header("Authorization", "Bearer " + owner.token())
                         .contentType(MediaType.APPLICATION_JSON).content("{\"avatarId\":\"avatar-03\"}"))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.avatarId").value("avatar-03"));
+        mvc.perform(put(root + "/avatar").header("Authorization", "Bearer " + owner.token())
+                        .contentType(MediaType.APPLICATION_JSON).content("{\"avatarId\":\"unknown\"}"))
+                .andExpect(status().isBadRequest());
         assertNull(media.findById(owner.id()).orElseThrow().getPhotoData());
         mvc.perform(delete(root + "/appearance").header("Authorization", "Bearer " + owner.token()))
                 .andExpect(status().isOk()).andExpect(jsonPath("$.avatarId").isEmpty());
@@ -128,7 +137,9 @@ class ProfileMediaIntegrationTests {
     void decodesRealWebpAndRejectsOversizedDimensions() throws Exception {
         Account owner = account();
         String root = "/api/users/" + owner.id() + "/photo";
-        byte[] webp = Files.readAllBytes(Path.of("../frontend/public/beyond-the-bite/frames/frame-000.webp"));
+        Path frame = Path.of("../frontend/public/beyond-the-bite/frames/frame-000.webp");
+        if (!Files.exists(frame)) frame = Path.of("frontend/public/beyond-the-bite/frames/frame-000.webp");
+        byte[] webp = Files.readAllBytes(frame);
         mvc.perform(multipart(root).file(new MockMultipartFile("photo", "food.webp", "image/webp", webp))
                         .with(r -> { r.setMethod("PUT"); return r; })
                         .header("Authorization", "Bearer " + owner.token()))
@@ -138,5 +149,18 @@ class ProfileMediaIntegrationTests {
                         .with(r -> { r.setMethod("PUT"); return r; })
                         .header("Authorization", "Bearer " + owner.token()))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void limitsRepeatedUploadsPerAccount() throws Exception {
+        Account owner = account();
+        byte[] photo = jpeg(300, 300);
+        for (int attempt = 0; attempt < 6; attempt++) {
+            mvc.perform(multipart("/api/users/" + owner.id() + "/photo")
+                            .file(new MockMultipartFile("photo", "portrait.jpg", "image/jpeg", photo))
+                            .with(r -> { r.setMethod("PUT"); return r; })
+                            .header("Authorization", "Bearer " + owner.token()))
+                    .andExpect(attempt < 5 ? status().isOk() : status().isTooManyRequests());
+        }
     }
 }

@@ -345,7 +345,7 @@ function Profile() {
             <section className="profile-appearance-card" aria-label="Profile image settings">
               <h2>Profile image</h2>
               <p>Your current photo or avatar appears in your account menu and profile.</p>
-              <ProfileImagePicker key={appearance?.imageVersion ?? 0} value={imageSelection} onChange={setImageSelection} onError={setImageError}
+              <ProfileImagePicker value={imageSelection} onChange={setImageSelection} onError={setImageError}
                 currentAvatarId={appearance?.avatarId}
                 currentLabel={appearance?.hasPhoto && photoUrl ? "Current: uploaded photo" : appearance?.avatarId ? "Current: illustrated avatar" : "Current: initials"}
                 resetValue={{ type: "default" }} />

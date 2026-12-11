@@ -5,6 +5,7 @@ const avatars = Array.from({ length: 8 }, (_, index) => `avatar-${String(index +
 export default function ProfileImagePicker({ value, onChange, onError, label = "Choose your look", currentAvatarId, currentLabel, resetValue = null }) {
   const [previewUrl, setPreviewUrl] = useState(null);
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
+  useEffect(() => { if (value?.type !== "photo" && previewUrl) URL.revokeObjectURL(previewUrl); }, [value?.type, previewUrl]);
 
   const chooseFile = (event) => {
     const file = event.target.files?.[0];
