@@ -7,6 +7,7 @@ import LoadingSpinner from "../components/LoadingSpinner";
 import EmptyState from "../components/EmptyState";
 import { foodImageSource, handleFoodImageError } from "../utils/foodImage";
 import "./beyond-promo.css";
+import "./home.css";
 
 function Home() {
   const [featuredFoods, setFeaturedFoods] = useState([]);
@@ -126,47 +127,27 @@ function Home() {
   };
 
   return (
-    <div className="app-page">
+    <div className="app-page homepage">
       <Navbar />
 
-      <section className="hero-section">
-        <div className="hero-content">
-          <p className="hero-badge">Fast Delivery • Fresh Meals</p>
-
-          <h1>
-            Delicious food
-            <br />
-            delivered to your door
-          </h1>
-
-          <p className="hero-description">
-            Order your favourite meals online and enjoy fast, fresh, and
-            reliable delivery with QuickBite.
-          </p>
-
-          <div className="hero-buttons">
-            <Link to="/menu" className="hero-btn">
-              Order Now
-            </Link>
-
-            <Link to="/register" className="outline-btn">
-              Create Account
-            </Link>
-          </div>
-        </div>
-
-        <div className="hero-visual">
-          <div className="hero-image-card">
-            <img
-              src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c"
-              alt="Fresh food bowl"
-            />
-
-            <div className="hero-floating-card">
-              <strong>30 mins</strong>
-              <span>Average Delivery</span>
-            </div>
-          </div>
+      <section className="home-hero" aria-labelledby="home-hero-title">
+        <picture className="home-hero-media">
+          <source media="(max-width: 700px)" srcSet="/media/quickbite-hero-mobile.webp" />
+          <img
+            src="/media/quickbite-hero-desktop.webp"
+            alt="Burger with fries and an iced drink"
+            width="1600"
+            height="900"
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+          />
+        </picture>
+        <div className="home-hero-content">
+          <p className="home-hero-eyebrow">FRESHLY MADE. FULL OF FLAVOUR.</p>
+          <h1 id="home-hero-title">Good food.<br /><span>Great moments.</span></h1>
+          <p className="home-hero-description">Your favourites, delivered to your doorstep.</p>
+          <Link to="/menu" className="home-hero-cta">Explore Menu <span aria-hidden="true">↗</span></Link>
         </div>
       </section>
 
