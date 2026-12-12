@@ -286,3 +286,18 @@
   .homepage .footer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; padding: 36px 22px max(92px, env(safe-area-inset-bottom)); }
   .homepage .footer > :first-child { grid-column: 1 / -1; }
 }
+
+/* Keep the editorial second line intact at narrow desktop and small phones. */
+@media (min-width: 701px) and (max-width: 950px) {
+  .homepage .home-hero-content { width: 56%; padding: 38px; }
+  .homepage .home-hero h1 { font-size: 42px; }
+}
+@media (min-width: 1440px) {
+  .homepage .home-hero h1 { font-size: 72px; }
+}
+@media (max-width: 360px) {
+  .homepage .home-hero h1 { font-size: 36px; }
+}
+@media (max-width: 360px) {
+  .homepage .home-hero h1 span { font-size: 32px; letter-spacing: -.07em; white-space: nowrap; }
+}
