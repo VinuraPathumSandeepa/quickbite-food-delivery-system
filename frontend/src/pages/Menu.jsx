@@ -4,12 +4,14 @@ import api from "../api/api";
 import Navbar from "../components/Navbar";
 import PageHeader from "../components/PageHeader";
 import FoodCard from "../components/FoodCard";
-import LoadingSpinner from "../components/LoadingSpinner";
+import useCatalogCart from "../hooks/useCatalogCart";
+import FoodGridSkeleton from "../components/FoodGridSkeleton";
 import EmptyState from "../components/EmptyState";
 import DialogShell from "../components/DialogShell";
 import { foodImageSource, handleFoodImageError } from "../utils/foodImage";
 
 function MenuContent({ search }) {
+  const cartItems = useCatalogCart();
   const initialQuery = new URLSearchParams(search);
   const [foods, setFoods] = useState([]);
   const [categories, setCategories] = useState([]);
@@ -209,7 +211,7 @@ function MenuContent({ search }) {
         </div>
 
         {loading ? (
-          <LoadingSpinner text="Loading menu..." />
+          <FoodGridSkeleton count={8} />
         ) : foodError ? (
           <EmptyState
             icon="⚠️"
@@ -237,7 +239,7 @@ function MenuContent({ search }) {
         ) : (
           <div className="food-grid">
             {filteredFoods.map((food) => (
-              <FoodCard food={food} key={food.id} />
+              <FoodCard food={food} cartItem={cartItems.find((item) => String(item.foodItem?.id) === String(food.id))} key={food.id} />
             ))}
           </div>
         )}

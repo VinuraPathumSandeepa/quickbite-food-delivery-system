@@ -6,13 +6,17 @@ import { foodImageSource, handleFoodImageError } from "../utils/foodImage";
 import DialogShell from "./DialogShell";
 import { safeCustomerMessage } from "../utils/validation";
 
-function FoodCard({ food }) {
+function FoodCard({ food, cartItem }) {
   const { currentUser } = useAuth();
   const navigate = useNavigate();
 
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
+  const [busy, setBusy] = useState(false);
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
+  const price = Number(food.price);
+  const hasPrice = food.price != null && Number.isFinite(price) && price >= 0;
+  const unavailable = food.available === false || !hasPrice;
   const rating = Number(food.rating);
   const preparationMinutes = Number(food.preparationTimeMinutes);
   const hasRating = food.rating != null && Number.isFinite(rating) && rating > 0;
@@ -46,78 +50,79 @@ function FoodCard({ food }) {
   };
 
   const addToCart = async () => {
+    if (busy || unavailable) return;
     if (!currentUser) {
       setShowLoginPrompt(true);
       return;
     }
-
     if (currentUser.role !== "CUSTOMER") {
-      showToast(
-        {
-          type: "error",
-          title: "Customer Only",
-          message: "Only customers can add food items to the cart.",
-        },
-        false
-      );
+      showToast({ type: "error", title: "Customer Only", message: "Only customers can add food items to the cart." }, false);
       return;
     }
-
     try {
-      await api.post(`/cart/${currentUser.id}/add`, {
-        foodItemId: food.id,
-        quantity: 1,
-      });
+      setBusy(true);
+      await api.post(`/cart/${currentUser.id}/add`, { foodItemId: food.id, quantity: 1 });
       window.dispatchEvent(new Event("quickbite:cart-changed"));
-
-      showToast({
-        type: "success",
-        title: "Added to Cart",
-        message: `${food.name} was added to your cart successfully.`,
-      });
+      showToast({ type: "success", title: "Added to Cart", message: `${food.name} was added to your cart successfully.` });
     } catch (error) {
-      showToast(
-        {
-          type: "error",
-          title: "Cart Error",
-          message: safeCustomerMessage(error, "Couldn't add this item. Please try again."),
-        },
-        false
-      );
+      showToast({ type: "error", title: "Cart Error", message: safeCustomerMessage(error, "Couldn't add this item. Please try again.") }, false);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const changeQuantity = async (step) => {
+    if (busy || !cartItem || currentUser?.role !== "CUSTOMER") return;
+    const next = Number(cartItem.quantity) + step;
+    try {
+      setBusy(true);
+      if (next < 1) await api.delete(`/cart/item/${cartItem.id}`);
+      else await api.put(`/cart/item/${cartItem.id}`, { quantity: next });
+      window.dispatchEvent(new Event("quickbite:cart-changed"));
+    } catch (error) {
+      showToast({ type: "error", title: "Cart Error", message: safeCustomerMessage(error, "Couldn't update this item. Please try again.") }, false);
+    } finally {
+      setBusy(false);
     }
   };
 
   return (
     <>
-      <div className="food-card">
+      <article className={`food-card${unavailable ? " food-card-unavailable" : ""}`}>
         <div className={`food-image-wrap ${imageFocusClass}`}>
-          <img
-            src={foodImageSource(food.imageUrl)}
-            alt={food.name}
-            className="food-image"
-            onError={handleFoodImageError}
-            decoding="async"
-          />
+          <img src={foodImageSource(food.imageUrl)} alt={food.name} className="food-image"
+            onError={handleFoodImageError} loading="lazy" decoding="async" width="400" height="300" />
+          {unavailable && <span className="food-unavailable-badge">Unavailable</span>}
         </div>
-
         <div className="food-info">
-          <p className="food-price">Rs. {Number(food.price).toFixed(2)}</p>
-          <h3>{food.name}</h3>
-
-          <p className="food-description">
-            {food.description || "Restaurant recommended meal"}
-          </p>
-
+          <div className="food-card-copy">
+            {food.category?.name && <p className="food-category">{food.category.name}</p>}
+            <h3>{food.name}</h3>
+            <p className="food-description">{food.description || ""}</p>
+          </div>
           {(hasRating || hasPreparationTime) && (
             <div className="food-meta">
-              {hasRating && <span>⭐ {rating}</span>}
+              {hasRating && <span aria-label={`Rating ${rating} out of 5`}>★ {rating}</span>}
               {hasPreparationTime && <span>{preparationMinutes} mins</span>}
             </div>
           )}
-
-          <button type="button" className="small-order-btn" onClick={addToCart}>Add to Cart</button>
+          <div className="food-card-footer">
+            <p className="food-price">{hasPrice ? `LKR ${price.toFixed(2)}` : "Price unavailable"}</p>
+            {cartItem && currentUser?.role === "CUSTOMER" && !unavailable ? (
+              <div className="food-quantity-control" role="group" aria-label={`${food.name} quantity in cart`}>
+                <button type="button" onClick={() => changeQuantity(-1)} disabled={busy} aria-label={`Remove one ${food.name} from cart`}>−</button>
+                <span aria-live="polite">{cartItem.quantity}</span>
+                <button type="button" onClick={() => changeQuantity(1)} disabled={busy} aria-label={`Add one ${food.name} to cart`}>+</button>
+              </div>
+            ) : (
+              <button type="button" className="food-add-btn" onClick={addToCart} disabled={busy || unavailable}
+                aria-label={unavailable ? `${food.name} unavailable` : `Add ${food.name} to cart`}>
+                {unavailable ? "Unavailable" : busy ? "Adding…" : "Add +"}
+              </button>
+            )}
+          </div>
         </div>
-      </div>
+      </article>
 
       {showLoginPrompt && (
         <DialogShell className="login-prompt-overlay" titleId={`login-required-${food.id}`} onClose={() => setShowLoginPrompt(false)}>

@@ -13,6 +13,7 @@ import "./theme.css";
 import "./profile-image.css";
 import "./account.css";
 import "./auth-refinement.css";
+import "./food-card.css";
 import App from "./App.jsx";
 
 createRoot(document.getElementById("root")).render(

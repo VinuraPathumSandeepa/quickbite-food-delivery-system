@@ -231,7 +231,7 @@
 .homepage .home-collections-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
 .homepage .home-collection-card { min-width: 0; border-radius: 16px; cursor: default; }
 .homepage .home-collection-card:hover { transform: none; }
-.homepage .home-collection-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.homepage .home-collection-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .homepage .home-collection-card h3 { padding: 16px 18px 18px; color: var(--heading); font-size: 17px; line-height: 1.25; }
 @media (max-width: 800px) {
   .homepage .home-discovery-heading { grid-template-columns: 1fr; gap: 17px; }
@@ -301,3 +301,6 @@
 @media (max-width: 360px) {
   .homepage .home-hero h1 span { font-size: 32px; letter-spacing: -.07em; white-space: nowrap; }
 }
+
+.homepage .home-collection-card { border-radius: 16px; border-color: var(--border); background: var(--surface); box-shadow: 0 8px 25px rgba(22, 33, 45, .07); }
+.homepage .home-collection-card img { display: block; }

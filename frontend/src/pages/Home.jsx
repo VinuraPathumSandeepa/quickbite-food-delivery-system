@@ -3,9 +3,10 @@ import { Link, useNavigate } from "react-router-dom";
 import api from "../api/api";
 import Navbar from "../components/Navbar";
 import FoodCard from "../components/FoodCard";
+import useCatalogCart from "../hooks/useCatalogCart";
 import Icon from "../components/Icon";
 import { useAuth } from "../context/AuthContext";
-import LoadingSpinner from "../components/LoadingSpinner";
+import FoodGridSkeleton from "../components/FoodGridSkeleton";
 import EmptyState from "../components/EmptyState";
 import { foodImageSource, handleFoodImageError } from "../utils/foodImage";
 import "./beyond-promo.css";
@@ -14,6 +15,7 @@ import "./home.css";
 function Home() {
   const navigate = useNavigate();
   const { currentUser } = useAuth();
+  const cartItems = useCatalogCart();
   const [searchQuery, setSearchQuery] = useState("");
   const [categories, setCategories] = useState([]);
   const [loadingCategories, setLoadingCategories] = useState(true);
@@ -221,7 +223,7 @@ function Home() {
         </div>
 
         {loadingFoods ? (
-          <LoadingSpinner text="Loading featured meals..." />
+          <FoodGridSkeleton count={6} />
         ) : featuredError ? (
           <EmptyState
             icon="⚠️"
@@ -241,7 +243,7 @@ function Home() {
         ) : (
           <div className="food-grid">
             {featuredFoods.map((food) => (
-              <FoodCard food={food} key={food.id} />
+              <FoodCard food={food} cartItem={cartItems.find((item) => String(item.foodItem?.id) === String(food.id))} key={food.id} />
             ))}
           </div>
         )}
