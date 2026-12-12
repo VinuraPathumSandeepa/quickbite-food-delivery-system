@@ -249,3 +249,40 @@
   .homepage .home-category-card { transition: none; }
   .homepage .home-category-card:hover { transform: none; }
 }
+
+.homepage .home-service-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  width: min(calc(100% - 48px), 1550px);
+  margin: 8px auto 24px;
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.homepage .home-service-item { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 4px 12px; }
+.homepage .home-service-icon { display: grid; flex: none; place-items: center; width: 46px; height: 46px; border-radius: 13px; background: var(--surface-accent); color: var(--primary-dark); }
+.homepage .home-service-item h3 { margin: 0 0 3px; color: var(--heading); font-size: 15px; line-height: 1.25; }
+.homepage .home-service-item p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.4; }
+.homepage .beyond-promo-section { padding: 12px clamp(16px, 4vw, 64px) 56px; }
+.homepage .beyond-promo { width: min(100%, 1550px); }
+.homepage .footer { gap: clamp(24px, 5vw, 80px); padding: clamp(36px, 4vw, 56px) clamp(24px, 5vw, 80px); border-radius: 0; }
+.homepage .footer h3 { margin: 0 0 10px; font-size: 23px; }
+.homepage .footer h4 { margin: 3px 0 14px; color: #fff; font-size: 15px; }
+.homepage .footer p { max-width: 48ch; margin: 0 0 14px; line-height: 1.55; }
+.homepage .footer a { width: fit-content; margin: 0 0 12px; text-decoration: none; }
+.homepage .footer a:hover { text-decoration: underline; }
+@media (max-width: 800px) {
+  .homepage .home-service-highlights { gap: 9px; width: calc(100% - 32px); }
+  .homepage .home-service-item { align-items: flex-start; gap: 9px; padding: 0 4px; }
+  .homepage .home-service-icon { width: 36px; height: 36px; }
+  .homepage .home-service-item h3 { font-size: 13px; }
+  .homepage .home-service-item p { font-size: 12px; }
+}
+@media (max-width: 700px) {
+  .homepage .home-service-highlights { grid-template-columns: 1fr; gap: 13px; margin-block: 8px 18px; padding-block: 17px; }
+  .homepage .home-service-item { align-items: center; }
+  .homepage .beyond-promo-section { padding-inline: 16px; padding-bottom: 42px; }
+  .homepage .footer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 18px; padding: 36px 22px max(92px, env(safe-area-inset-bottom)); }
+  .homepage .footer > :first-child { grid-column: 1 / -1; }
+}

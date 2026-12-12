@@ -29,7 +29,7 @@ function Home() {
   const defaultFooterSettings = {
     brandIcon: "🍽",
     brandName: "QuickBite.",
-    description: "Fresh meals delivered fast, easy, and reliable.",
+    description: "Browse meals, place orders, and follow delivery updates with QuickBite.",
 
     quickLinksTitle: "Quick Links",
     quickLink1Label: "Home",
@@ -276,6 +276,21 @@ function Home() {
         )}
       </section>
 
+      <section className="home-service-highlights" aria-label="How QuickBite works">
+        <div className="home-service-item">
+          <span className="home-service-icon"><Icon name="menu" size={22} /></span>
+          <div><h3>Find a favourite</h3><p>Browse available meals and categories.</p></div>
+        </div>
+        <div className="home-service-item">
+          <span className="home-service-icon"><Icon name="cart" size={22} /></span>
+          <div><h3>Build your order</h3><p>Add dishes to your cart and review checkout.</p></div>
+        </div>
+        <div className="home-service-item">
+          <span className="home-service-icon"><Icon name="orders" size={22} /></span>
+          <div><h3>Follow the journey</h3><p>See your orders and available tracking updates.</p></div>
+        </div>
+      </section>
+
       <section className="beyond-promo-section" aria-labelledby="beyond-promo-title">
         <div className="beyond-promo">
           <div className="beyond-promo-copy">
@@ -303,21 +318,21 @@ function Home() {
           )}
         </div>
 
-        <div>
+        <nav aria-label={footer.quickLinksTitle || "Quick links"}>
           <h4>{footer.quickLinksTitle}</h4>
 
           {renderFooterLink(footer.quickLink1Label, footer.quickLink1Url)}
           {renderFooterLink(footer.quickLink2Label, footer.quickLink2Url)}
           {renderFooterLink(footer.quickLink3Label, footer.quickLink3Url)}
-        </div>
+        </nav>
 
-        <div>
+        <nav aria-label={footer.resourceTitle || "Resources"}>
           <h4>{footer.resourceTitle}</h4>
 
           {renderFooterLink(footer.resourceLink1Label, footer.resourceLink1Url)}
           {renderFooterLink(footer.resourceLink2Label, footer.resourceLink2Url)}
           {renderFooterLink(footer.resourceLink3Label, footer.resourceLink3Url)}
-        </div>
+        </nav>
       </footer>
     </div>
   );
