@@ -1,0 +1,10 @@
+/backend/target/
+/frontend/dist/
+/frontend/node_modules/
+/docs/account-qa/
+/docs/auth-ui-qa/
+/docs/*-preview/
+/.local-checkpoints/
+/QuickBite-Portfolio-Screenshots.zip
+/frontend/.burger-inspect.mjs
+/frontend/burger-inspect.*
