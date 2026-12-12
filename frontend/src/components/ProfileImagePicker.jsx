@@ -4,6 +4,7 @@ const avatars = Array.from({ length: 8 }, (_, index) => `avatar-${String(index +
 
 export default function ProfileImagePicker({ value, onChange, onError, label = "Choose your look", currentAvatarId, currentLabel, resetValue = null }) {
   const [previewUrl, setPreviewUrl] = useState(null);
+  const activePreviewUrl = previewUrl || value?.previewUrl;
   useEffect(() => () => { if (previewUrl) URL.revokeObjectURL(previewUrl); }, [previewUrl]);
   useEffect(() => { if (value?.type !== "photo" && previewUrl) URL.revokeObjectURL(previewUrl); }, [value?.type, previewUrl]);
 
@@ -34,8 +35,8 @@ export default function ProfileImagePicker({ value, onChange, onError, label = "
       <label className="profile-photo-upload">Upload photo<input type="file" accept="image/jpeg,image/png,image/webp" onChange={chooseFile} /></label>
       <button type="button" className="profile-image-reset" onClick={() => { setPreviewUrl(null); onChange(resetValue); onError?.(""); }}>Use initials</button>
     </div>
-    {value?.type === "photo" && previewUrl && <div className="profile-crop-row">
-      <img className="profile-crop-preview" src={previewUrl} alt="Square crop preview" style={{ objectPosition: `${value.x}% ${value.y}%` }} />
+    {value?.type === "photo" && activePreviewUrl && <div className="profile-crop-row">
+      <img className="profile-crop-preview" src={activePreviewUrl} alt="Square crop preview" style={{ objectPosition: `${value.x}% ${value.y}%` }} />
       <div className="profile-crop-controls">
         <label>Move left or right<input type="range" min="0" max="100" value={value.x} onChange={(event) => onChange({ ...value, x: Number(event.target.value) })} /></label>
         <label>Move up or down<input type="range" min="0" max="100" value={value.y} onChange={(event) => onChange({ ...value, y: Number(event.target.value) })} /></label>

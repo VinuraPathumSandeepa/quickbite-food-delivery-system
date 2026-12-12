@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Navbar from "../components/Navbar";
 import Icon from "../components/Icon";
 import AuthCommercial from "../components/AuthCommercial";
-import ProfileImagePicker from "../components/ProfileImagePicker";
+import ProfileCustomizationDialog from "../components/ProfileCustomizationDialog";
 import api from "../api/api";
 import { cropProfilePhoto } from "../utils/cropProfilePhoto";
 import { useAuth } from "../context/AuthContext";
@@ -47,7 +47,43 @@ function Register() {
   const [registering, setRegistering] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [selection, setSelection] = useState(null);
+  const [draftSelection, setDraftSelection] = useState(null);
+  const [customizeOpen, setCustomizeOpen] = useState(false);
   const [registered, setRegistered] = useState(false);
+  const customizeRef = useRef(null);
+  const previewUrls = useRef(new Set());
+
+  useEffect(() => {
+    const urls = previewUrls.current;
+    return () => { for (const url of urls) URL.revokeObjectURL(url); };
+  }, []);
+
+  const openCustomization = () => { setDraftSelection(selection); setCustomizeOpen(true); };
+  const changeDraft = (next) => {
+    if (draftSelection?.previewUrl && draftSelection.previewUrl !== selection?.previewUrl && draftSelection.previewUrl !== next?.previewUrl) {
+      URL.revokeObjectURL(draftSelection.previewUrl);
+    }
+    if (next?.type === "photo" && next.file !== draftSelection?.file) {
+      const previewUrl = URL.createObjectURL(next.file);
+      previewUrls.current.add(previewUrl);
+      setDraftSelection({ ...next, previewUrl });
+    } else setDraftSelection(next);
+  };
+  const closeCustomization = () => {
+    if (draftSelection?.previewUrl && draftSelection.previewUrl !== selection?.previewUrl) URL.revokeObjectURL(draftSelection.previewUrl);
+    setCustomizeOpen(false);
+    setDraftSelection(null);
+  };
+  const applyCustomization = () => {
+    if (selection?.previewUrl && selection.previewUrl !== draftSelection?.previewUrl) URL.revokeObjectURL(selection.previewUrl);
+    setSelection(draftSelection);
+    setCustomizeOpen(false);
+    setDraftSelection(null);
+  };
+
+  const nameParts = formData.fullName.trim().split(/\s+/).filter(Boolean);
+  const initials = nameParts.length ? `${nameParts[0][0]}${nameParts.length > 1 ? nameParts.at(-1)[0] : ""}`.toUpperCase() : "QB";
+  const selectedImage = selection?.type === "avatar" ? `/avatars/${selection.id}.svg` : selection?.type === "photo" ? selection.previewUrl : null;
 
   const handleChange = (e) => {
     setFormData((previous) => ({
@@ -192,7 +228,11 @@ function Register() {
                 {formData.role === "DELIVERY" && deliveryFields.map(renderField)}
               </div>
 
-              <ProfileImagePicker value={selection} onChange={setSelection} onError={setErrorMessage} label="Profile image (optional)" />
+              <div className="register-profile-summary">
+                <span className="register-profile-preview">{selectedImage ? <img src={selectedImage} alt="" /> : initials}</span>
+                <div className="register-profile-copy"><strong>Profile image <span>Optional</span></strong><small>{selection?.type === "photo" ? "Your cropped photo is selected" : selection?.type === "avatar" ? "Illustrated avatar selected" : "We'll use your initials"}</small></div>
+                <button type="button" className="register-customize-btn" onClick={openCustomization} ref={customizeRef} disabled={registering || registered}>Customize profile</button>
+              </div>
 
               <button type="submit" className="full-btn login-submit register-submit" disabled={registering || registered} aria-busy={registering}>
                 {registering ? "Creating Account..." : "Create Account"}
@@ -203,6 +243,7 @@ function Register() {
           <AuthCommercial headline="Good food. Great moments." subtitle="Your favourites are just a few taps away." />
         </div>
       </section>
+      {customizeOpen && <ProfileCustomizationDialog value={draftSelection} onChange={changeDraft} onApply={applyCustomization} onClose={closeCustomization} triggerRef={customizeRef} />}
     </div>
   );
 }

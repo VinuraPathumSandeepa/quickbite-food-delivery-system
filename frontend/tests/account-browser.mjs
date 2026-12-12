@@ -62,8 +62,12 @@ try {
     await page.locator('#register-address').fill('Demo Street');
     await page.locator('#register-password').fill('demo-password-123');
     await page.locator('#register-confirmPassword').fill('demo-password-123');
-    if (choice.includes('avatar')) await page.getByRole('button', { name: 'Select illustrated avatar 3' }).click();
-    if (choice === 'photo') await page.locator('.profile-photo-upload input').setInputFiles('public/quickbite-commercial-poster.jpg');
+    if (choice !== 'none') {
+      await page.getByRole('button', { name: 'Customize profile' }).click();
+      if (choice.includes('avatar')) await page.getByRole('button', { name: 'Select illustrated avatar 3' }).click();
+      if (choice === 'photo') await page.locator('.profile-photo-upload input').setInputFiles('public/quickbite-commercial-poster.jpg');
+      await page.getByRole('button', { name: 'Use this look' }).click();
+    }
     await page.getByRole('button', { name: 'Create Account', exact: true }).click();
     await page.getByRole('status').filter({ hasText: 'Account created' }).waitFor();
     const flow = hits.slice(start);

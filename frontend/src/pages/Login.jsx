@@ -87,57 +87,41 @@ function Login() {
           <div className="login-form-area">
             <form className="auth-card login-glass-card" onSubmit={handleSubmit}>
               <div className="login-brand"><span className="login-brand-icon"><Icon name="menu" size={25} /></span><span>QuickBite<span className="login-brand-dot">.</span></span></div>
-              <span className="login-eyebrow">YOUR TABLE IS WAITING</span>
+              <span className="login-eyebrow">WELCOME TO QUICKBITE</span>
               <h1>Welcome Back!</h1>
-              <p className="login-intro">Sign in to continue your QuickBite experience.</p>
+              <p className="login-intro">Your next favourite meal is just a sign in away.</p>
 
               {errorMessage && <div className="error-box" role="alert">{errorMessage}</div>}
 
-              <label htmlFor="login-email">Email address</label>
-          <input
-            id="login-email"
-            className={errors.email ? "input-error" : ""}
-            type="email"
-            name="email"
-            autoComplete="email"
-            aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "login-email-error" : undefined}
-            placeholder="you@example.com"
-            value={formData.email}
-            onChange={handleChange}
-          />
-          {errors.email && <span className="field-error" id="login-email-error">{errors.email}</span>}
+              <div className="auth-field">
+                <label htmlFor="login-email"><Icon name="mail" size={16} /> Email address</label>
+                <input id="login-email" className={errors.email ? "input-error" : ""} type="email" name="email"
+                  autoComplete="email" aria-invalid={Boolean(errors.email)}
+                  aria-describedby={errors.email ? "login-email-error" : undefined}
+                  placeholder="you@example.com" value={formData.email} onChange={handleChange} />
+                {errors.email && <span className="field-error" id="login-email-error" role="alert">{errors.email}</span>}
+              </div>
 
-              <label htmlFor="login-password">Password</label>
-          <div className="password-field">
-            <input
-              id="login-password"
-              className={errors.password ? "input-error" : ""}
-              type={showPassword ? "text" : "password"}
-              name="password"
-              placeholder="Enter password"
-              autoComplete="current-password"
-              aria-invalid={Boolean(errors.password)}
-              aria-describedby={errors.password ? "login-password-error" : undefined}
-              value={formData.password}
-              onChange={handleChange}
-            />
-            <button className="password-toggle" type="button" onClick={() => setShowPassword((value) => !value)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>
-              {showPassword ? "Hide" : "Show"}
-            </button>
-          </div>
-          {errors.password && (
-            <span className="field-error" id="login-password-error">{errors.password}</span>
-          )}
+              <div className="auth-field">
+                <label htmlFor="login-password"><Icon name="lock" size={16} /> Password</label>
+                <div className="password-field">
+                  <input id="login-password" className={errors.password ? "input-error" : ""}
+                    type={showPassword ? "text" : "password"} name="password" placeholder="Enter password"
+                    autoComplete="current-password" aria-invalid={Boolean(errors.password)}
+                    aria-describedby={errors.password ? "login-password-error" : undefined}
+                    value={formData.password} onChange={handleChange} />
+                  <button className="password-toggle" type="button" onClick={() => setShowPassword((value) => !value)}
+                    aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword}>
+                    {showPassword ? "Hide" : "Show"}
+                  </button>
+                </div>
+                {errors.password && <span className="field-error" id="login-password-error" role="alert">{errors.password}</span>}
+              </div>
 
-          <button type="submit" className="full-btn login-submit" disabled={loggingIn} aria-busy={loggingIn}>
-            {loggingIn ? "Logging In..." : "Login"}
-          </button>
-
-          <p className="auth-bottom-text">
-            New to QuickBite?{" "}
-            <Link to="/register">Create Account</Link>
-          </p>
+              <button type="submit" className="full-btn login-submit" disabled={loggingIn} aria-busy={loggingIn}>
+                {loggingIn ? "Signing in..." : "Login"}
+              </button>
+              <p className="auth-bottom-text">New to QuickBite? <Link to="/register">Create Account</Link></p>
             </form>
           </div>
         </div>
