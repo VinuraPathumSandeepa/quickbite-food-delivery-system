@@ -13,6 +13,10 @@ function FoodCard({ food }) {
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
   const [toast, setToast] = useState(null);
   const toastTimerRef = useRef(null);
+  const rating = Number(food.rating);
+  const preparationMinutes = Number(food.preparationTimeMinutes);
+  const hasRating = food.rating != null && Number.isFinite(rating) && rating > 0;
+  const hasPreparationTime = food.preparationTimeMinutes != null && Number.isFinite(preparationMinutes) && preparationMinutes > 0;
   const imageFocusClass = /\bburger\b/i.test(food.name)
     ? "food-image-wrap-burger"
     : /\b(koththu|kottu)\b/i.test(food.name)
@@ -104,10 +108,12 @@ function FoodCard({ food }) {
             {food.description || "Restaurant recommended meal"}
           </p>
 
-          <div className="food-meta">
-            <span>⭐ {food.rating || 4.5}</span>
-            <span>{food.preparationTimeMinutes || 20} mins</span>
-          </div>
+          {(hasRating || hasPreparationTime) && (
+            <div className="food-meta">
+              {hasRating && <span>⭐ {rating}</span>}
+              {hasPreparationTime && <span>{preparationMinutes} mins</span>}
+            </div>
+          )}
 
           <button type="button" className="small-order-btn" onClick={addToCart}>Add to Cart</button>
         </div>

@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../api/api";
 import Navbar from "../components/Navbar";
 import FoodCard from "../components/FoodCard";
+import Icon from "../components/Icon";
+import { useAuth } from "../context/AuthContext";
 import LoadingSpinner from "../components/LoadingSpinner";
 import EmptyState from "../components/EmptyState";
 import { foodImageSource, handleFoodImageError } from "../utils/foodImage";
@@ -10,29 +12,19 @@ import "./beyond-promo.css";
 import "./home.css";
 
 function Home() {
+  const navigate = useNavigate();
+  const { currentUser } = useAuth();
+  const [searchQuery, setSearchQuery] = useState("");
+  const [categories, setCategories] = useState([]);
+  const [loadingCategories, setLoadingCategories] = useState(true);
+  const [categoryError, setCategoryError] = useState("");
+  const [loadingCollections, setLoadingCollections] = useState(true);
+  const [collectionsError, setCollectionsError] = useState("");
   const [featuredFoods, setFeaturedFoods] = useState([]);
   const [collections, setCollections] = useState([]);
   const [footerSettings, setFooterSettings] = useState(null);
   const [loadingFoods, setLoadingFoods] = useState(true);
   const [featuredError, setFeaturedError] = useState("");
-
-  const defaultCollections = [
-    {
-      id: 1,
-      title: "Healthy Picks",
-      imageUrl: "https://images.unsplash.com/photo-1512621776951-a57141f2eefd",
-    },
-    {
-      id: 2,
-      title: "Lunch Specials",
-      imageUrl: "https://images.unsplash.com/photo-1543353071-873f17a7a088",
-    },
-    {
-      id: 3,
-      title: "Popular Meals",
-      imageUrl: "https://images.unsplash.com/photo-1546069901-ba9599a7e63c",
-    },
-  ];
 
   const defaultFooterSettings = {
     brandIcon: "🍽",
@@ -78,17 +70,49 @@ function Home() {
     loadFeaturedFoods();
   };
 
+  const loadCategories = useCallback(() => {
+    api.get("/categories", { timeout: 20000 })
+      .then((response) => {
+        if (!Array.isArray(response.data)) throw new Error("Invalid category response");
+        setCategories(response.data);
+      })
+      .catch((error) => {
+        console.error("Failed to load categories", error);
+        setCategories([]);
+        setCategoryError("Categories are unavailable right now.");
+      })
+      .finally(() => setLoadingCategories(false));
+  }, []);
+
+  const loadCollections = useCallback(() => {
+    api.get("/collections", { timeout: 20000 })
+      .then((response) => {
+        if (!Array.isArray(response.data)) throw new Error("Invalid collection response");
+        setCollections(response.data);
+      })
+      .catch((error) => {
+        console.error("Failed to load collections", error);
+        setCollections([]);
+        setCollectionsError("Collections are unavailable right now.");
+      })
+      .finally(() => setLoadingCollections(false));
+  }, []);
+
+  const retryCategories = () => {
+    setLoadingCategories(true);
+    setCategoryError("");
+    loadCategories();
+  };
+  const retryCollections = () => {
+    setLoadingCollections(true);
+    setCollectionsError("");
+    loadCollections();
+  };
+
   useEffect(() => {
     loadFeaturedFoods();
-
-    const loadCollections = async () => {
-      try {
-        const response = await api.get("/collections", { timeout: 20000 });
-        if (Array.isArray(response.data)) setCollections(response.data);
-      } catch (error) {
-        console.error("Failed to load collections", error);
-      }
-    };
+    loadCategories();
+    loadCollections();
 
     const loadFooterSettings = async () => {
       try {
@@ -98,13 +122,15 @@ function Home() {
         console.error("Failed to load footer settings", error);
       }
     };
-
-    loadCollections();
     loadFooterSettings();
-  }, [loadFeaturedFoods]);
+  }, [loadFeaturedFoods, loadCategories, loadCollections]);
 
-  const displayCollections =
-    collections.length > 0 ? collections : defaultCollections;
+  const firstName = currentUser?.role === "CUSTOMER" ? currentUser.fullName?.trim().split(/\s+/)[0] : null;
+  const submitSearch = (event) => {
+    event.preventDefault();
+    const query = searchQuery.trim();
+    navigate(query ? `/menu?q=${encodeURIComponent(query)}` : "/menu");
+  };
 
   const footer = footerSettings || defaultFooterSettings;
 
@@ -151,10 +177,47 @@ function Home() {
         </div>
       </section>
 
+      <section className="home-discovery" aria-labelledby="home-discovery-title">
+        <div className="home-discovery-heading">
+          <div>
+            <p className="home-section-kicker">FIND YOUR NEXT FAVOURITE</p>
+            <h2 id="home-discovery-title">{firstName ? `Welcome back, ${firstName}.` : "What are you craving today?"}</h2>
+          </div>
+          <form className="home-search" role="search" onSubmit={submitSearch}>
+            <label className="home-search-label" htmlFor="home-food-search">Search the menu</label>
+            <div className="home-search-controls">
+              <input id="home-food-search" type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder="Search meals or categories" maxLength={80} />
+              <button type="submit">Search <span aria-hidden="true">↗</span></button>
+            </div>
+          </form>
+        </div>
+        <div className="home-category-header">
+          <h3>Browse categories</h3>
+          <Link to="/menu">View all meals <span aria-hidden="true">↗</span></Link>
+        </div>
+        {loadingCategories ? (
+          <p className="home-inline-state" role="status">Loading categories…</p>
+        ) : categoryError ? (
+          <p className="home-inline-state" role="alert">{categoryError} <button type="button" onClick={retryCategories}>Try again</button></p>
+        ) : categories.length === 0 ? (
+          <p className="home-inline-state">No categories yet. <Link to="/menu">Browse all meals</Link></p>
+        ) : (
+          <div className="home-category-list" aria-label="Food categories">
+            {categories.map((category) => (
+              <Link className="home-category-card" key={category.id} to={`/menu?category=${encodeURIComponent(category.id)}`}>
+                <span className="home-category-icon"><Icon name="category" size={22} /></span>
+                <span className="home-category-name">{category.name}</span>
+                <span className="home-category-arrow" aria-hidden="true">↗</span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </section>
+
       <section className="featured-section">
         <div className="section-title">
           <h2>Featured Meals</h2>
-          <p>Freshly prepared meals loved by our customers</p>
+          <p>Explore the meals available on our menu</p>
         </div>
 
         {loadingFoods ? (
@@ -190,30 +253,27 @@ function Home() {
         </div>
       </section>
 
-      <section className="collections-section">
+      <section className="collections-section" aria-labelledby="home-collections-title">
         <div className="section-title">
-          <h2>Top Collections</h2>
-          <p>All our best meals in one delicious place</p>
+          <h2 id="home-collections-title">Top Collections</h2>
+          <p>Explore collections from the QuickBite menu</p>
         </div>
-
-        <div className="collection-marquee-wrapper" role="region" aria-label="Top Collections" tabIndex={0}>
-          <div className="collection-marquee-track">
-            {displayCollections.map((collection) => (
-              <div
-                className="collection-card collection-marquee-card"
-                key={collection.id}
-              >
-                <img
-                  src={foodImageSource(collection.imageUrl)}
-                  alt={collection.title}
-                  onError={handleFoodImageError}
-                  decoding="async"
-                />
+        {loadingCollections ? (
+          <p className="home-inline-state" role="status">Loading collections…</p>
+        ) : collectionsError ? (
+          <p className="home-inline-state" role="alert">{collectionsError} <button type="button" onClick={retryCollections}>Try again</button></p>
+        ) : collections.length === 0 ? (
+          <p className="home-inline-state">Collections will appear here when available.</p>
+        ) : (
+          <div className="home-collections-grid">
+            {collections.map((collection) => (
+              <article className="collection-card home-collection-card" key={collection.id}>
+                <img src={foodImageSource(collection.imageUrl)} alt="" onError={handleFoodImageError} loading="lazy" decoding="async" width="400" height="300" />
                 <h3>{collection.title}</h3>
-              </div>
+              </article>
             ))}
           </div>
-        </div>
+        )}
       </section>
 
       <section className="beyond-promo-section" aria-labelledby="beyond-promo-title">

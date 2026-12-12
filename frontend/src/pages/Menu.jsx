@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router-dom";
 import api from "../api/api";
 import Navbar from "../components/Navbar";
 import PageHeader from "../components/PageHeader";
@@ -8,12 +9,13 @@ import EmptyState from "../components/EmptyState";
 import DialogShell from "../components/DialogShell";
 import { foodImageSource, handleFoodImageError } from "../utils/foodImage";
 
-function Menu() {
+function MenuContent({ search }) {
+  const initialQuery = new URLSearchParams(search);
   const [foods, setFoods] = useState([]);
   const [categories, setCategories] = useState([]);
 
-  const [searchTerm, setSearchTerm] = useState("");
-  const [selectedCategoryId, setSelectedCategoryId] = useState("ALL");
+  const [searchTerm, setSearchTerm] = useState(initialQuery.get("q") || "");
+  const [selectedCategoryId, setSelectedCategoryId] = useState(initialQuery.get("category") || "ALL");
   const [sortDirection, setSortDirection] = useState("");
   const [filtersOpen, setFiltersOpen] = useState(false);
 
@@ -34,7 +36,7 @@ function Menu() {
         setFoodError("We couldn't load the menu. Please try again.");
       })
       .finally(() => setLoading(false));
-  }, []);
+  }, [setFoods, setFoodError, setLoading]);
 
   const loadCategories = useCallback(() => {
     api.get("/categories", { timeout: 20000 })
@@ -46,7 +48,7 @@ function Menu() {
         console.error("Failed to load categories", error);
         setCategoryError("Categories are unavailable. You can still browse all meals.");
       });
-  }, []);
+  }, [setCategories, setCategoryError]);
 
   const retryFoods = () => {
     setLoading(true);
@@ -261,6 +263,11 @@ function Menu() {
       )}
     </div>
   );
+}
+
+function Menu() {
+  const { search } = useLocation();
+  return <MenuContent key={search} search={search} />;
 }
 
 export default Menu;
