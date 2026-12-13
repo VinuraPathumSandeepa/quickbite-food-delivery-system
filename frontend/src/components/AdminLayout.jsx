@@ -36,6 +36,11 @@ function AdminLayout({ title, subtitle, children }) {
       icon: "orders",
     },
     {
+      path: "/admin/delivery-applications",
+      label: "Delivery applications",
+      icon: "delivery",
+    },
+    {
       path: "/profile",
       label: "My Profile",
       icon: "user",

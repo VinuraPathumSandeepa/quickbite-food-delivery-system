@@ -21,6 +21,7 @@ const AdminCategories = lazy(() => import("./pages/AdminCategories"));
 const AdminFoods = lazy(() => import("./pages/AdminFoods"));
 const AdminCollections = lazy(() => import("./pages/AdminCollections"));
 const AdminOrders = lazy(() => import("./pages/AdminOrders"));
+const AdminDeliveryApplications = lazy(() => import("./pages/AdminDeliveryApplications"));
 const DeliveryDashboard = lazy(() => import("./pages/DeliveryDashboard"));
 const DeliveryAssignedOrders = lazy(() => import("./pages/DeliveryAssignedOrders"));
 const DeliveryCompletedOrders = lazy(() => import("./pages/DeliveryCompletedOrders"));
@@ -145,6 +146,11 @@ function App() {
           </ProtectedRoute>
         }
       />
+      <Route path="/admin/delivery-applications" element={
+        <ProtectedRoute allowedRoles={["ADMIN"]}>
+          <AdminDeliveryApplications />
+        </ProtectedRoute>
+      } />
 
       {/* Delivery Pages */}
       <Route path="/delivery/application" element={

@@ -1,6 +1,6 @@
 import DialogShell from "./DialogShell";
 
-function ConfirmActionDialog({ title, description, busy, onClose, onConfirm, confirmLabel = "Delete" }) {
+function ConfirmActionDialog({ title, description, busy, onClose, onConfirm, confirmLabel = "Delete", busyLabel = "Deleting..." }) {
   return (
     <DialogShell titleId="confirm-action-title" onClose={onClose}>
       <div className="confirm-modal-card">
@@ -10,7 +10,7 @@ function ConfirmActionDialog({ title, description, busy, onClose, onConfirm, con
         <p>{description}</p>
         <div className="confirm-modal-actions">
           <button type="button" className="confirm-cancel-btn" onClick={onClose} disabled={busy}>Cancel</button>
-          <button type="button" className="confirm-delete-btn" onClick={onConfirm} disabled={busy}>{busy ? "Deleting..." : confirmLabel}</button>
+          <button type="button" className="confirm-delete-btn" onClick={onConfirm} disabled={busy}>{busy ? busyLabel : confirmLabel}</button>
         </div>
       </div>
     </DialogShell>
