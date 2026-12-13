@@ -2,9 +2,14 @@ package com.fooddelivery.backend.controller;
 
 import com.fooddelivery.backend.dto.AssignDeliveryRequest;
 import com.fooddelivery.backend.dto.DeliveryStatusUpdateRequest;
+import com.fooddelivery.backend.dto.DeliveryApplicationResponse;
+import com.fooddelivery.backend.dto.DeliveryDecisionRequest;
+import com.fooddelivery.backend.entity.DeliveryApprovalAudit;
+import com.fooddelivery.backend.entity.DeliveryApprovalStatus;
 import com.fooddelivery.backend.entity.CustomerOrder;
 import com.fooddelivery.backend.entity.User;
 import com.fooddelivery.backend.service.DeliveryService;
+import com.fooddelivery.backend.service.DeliveryApprovalService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
@@ -16,9 +21,32 @@ import java.util.List;
 public class DeliveryController {
 
     private final DeliveryService deliveryService;
+    private final DeliveryApprovalService approvalService;
 
-    public DeliveryController(DeliveryService deliveryService) {
+    public DeliveryController(DeliveryService deliveryService, DeliveryApprovalService approvalService) {
         this.deliveryService = deliveryService;
+        this.approvalService = approvalService;
+    }
+
+    @GetMapping("/application")
+    public DeliveryApplicationResponse currentApplication() {
+        return approvalService.currentApplication();
+    }
+
+    @GetMapping("/applications")
+    public List<DeliveryApplicationResponse> applications(@RequestParam(required = false) DeliveryApprovalStatus status) {
+        return approvalService.applications(status);
+    }
+
+    @PutMapping("/applications/{deliveryUserId}/decision")
+    public DeliveryApplicationResponse decide(@PathVariable Long deliveryUserId,
+                                               @Valid @RequestBody DeliveryDecisionRequest request) {
+        return approvalService.decide(deliveryUserId, request.decision());
+    }
+
+    @GetMapping("/applications/{deliveryUserId}/audit")
+    public List<DeliveryApprovalAudit> audit(@PathVariable Long deliveryUserId) {
+        return approvalService.audit(deliveryUserId);
     }
 
     @GetMapping("/persons")

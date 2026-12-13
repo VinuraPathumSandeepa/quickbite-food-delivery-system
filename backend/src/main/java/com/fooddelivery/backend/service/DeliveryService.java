@@ -24,20 +24,25 @@ public class DeliveryService {
     private final CustomerOrderRepository orderRepository;
     private final UserRepository userRepository;
     private final NotificationService notificationService;
+    private final DeliveryApprovalService deliveryApprovalService;
 
     public DeliveryService(
             CustomerOrderRepository orderRepository,
             UserRepository userRepository,
-            NotificationService notificationService
+            NotificationService notificationService,
+            DeliveryApprovalService deliveryApprovalService
     ) {
         this.orderRepository = orderRepository;
         this.userRepository = userRepository;
         this.notificationService = notificationService;
+        this.deliveryApprovalService = deliveryApprovalService;
     }
 
     public List<User> getAllDeliveryPersons() {
         AccessGuard.requireRole(Role.ADMIN);
-        return userRepository.findByRole(Role.DELIVERY);
+        return userRepository.findByRoleAndDeliveryApprovalStatus(Role.DELIVERY,
+                com.fooddelivery.backend.entity.DeliveryApprovalStatus.APPROVED).stream()
+                .filter(user -> Boolean.TRUE.equals(user.getAvailable())).toList();
     }
 
     @Transactional
@@ -46,15 +51,9 @@ public class DeliveryService {
             AssignDeliveryRequest request
     ) {
         AccessGuard.requireRole(Role.ADMIN);
+        User deliveryPerson = deliveryApprovalService.lockAssignableDelivery(request.getDeliveryPersonId());
         CustomerOrder order = orderRepository.findByIdForUpdate(orderId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found"));
-
-        User deliveryPerson = userRepository.findById(request.getDeliveryPersonId())
-                .orElseThrow(() -> new RuntimeException("Delivery person not found"));
-
-        if (deliveryPerson.getRole() != Role.DELIVERY) {
-            throw new RuntimeException("Selected user is not a delivery person");
-        }
 
         if (order.getStatus() == OrderStatus.ASSIGNED_TO_DELIVERY &&
                 order.getDeliveryPerson() != null &&
@@ -84,7 +83,7 @@ public class DeliveryService {
     public List<CustomerOrder> getOrdersAssignedToDeliveryPerson(
             Long deliveryPersonId
     ) {
-        AccessGuard.requireRole(Role.DELIVERY);
+        deliveryApprovalService.requireApprovedCurrentDelivery();
         AccessGuard.requireSelf(deliveryPersonId);
         return orderRepository.findByDeliveryPersonId(deliveryPersonId);
     }
@@ -92,7 +91,7 @@ public class DeliveryService {
     public List<CustomerOrder> getActiveDeliveryOrders(
             Long deliveryPersonId
     ) {
-        AccessGuard.requireRole(Role.DELIVERY);
+        deliveryApprovalService.requireApprovedCurrentDelivery();
         AccessGuard.requireSelf(deliveryPersonId);
         List<CustomerOrder> orders =
                 orderRepository.findByDeliveryPersonId(deliveryPersonId);
@@ -108,7 +107,7 @@ public class DeliveryService {
     public List<CustomerOrder> getCompletedDeliveryOrders(
             Long deliveryPersonId
     ) {
-        AccessGuard.requireRole(Role.DELIVERY);
+        deliveryApprovalService.requireApprovedCurrentDelivery();
         AccessGuard.requireSelf(deliveryPersonId);
         List<CustomerOrder> orders =
                 orderRepository.findByDeliveryPersonId(deliveryPersonId);
@@ -197,7 +196,7 @@ public class DeliveryService {
             Long orderId,
             Long deliveryPersonId
     ) {
-        AccessGuard.requireRole(Role.DELIVERY);
+        deliveryApprovalService.requireApprovedCurrentDelivery();
         AccessGuard.requireSelf(deliveryPersonId);
         CustomerOrder order = orderRepository.findByIdForUpdate(orderId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Order not found"));

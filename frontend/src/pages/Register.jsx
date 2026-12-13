@@ -143,7 +143,9 @@ function Register() {
       }
       setSuccessMessage(customizationFailed
         ? "Account created. Your photo or avatar could not be saved; you can retry from My Profile after login."
-        : "Account created successfully. Please login.");
+        : formData.role === "DELIVERY"
+          ? "Application received. An Admin must approve your account before deliveries. Please log in to check status."
+          : "Account created successfully. Please login.");
       setTimeout(() => {
         navigate("/login");
       }, customizationFailed ? 4000 : 1200);

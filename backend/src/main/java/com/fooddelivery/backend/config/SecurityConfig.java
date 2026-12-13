@@ -1,5 +1,8 @@
 package com.fooddelivery.backend.config;
 
+import com.fooddelivery.backend.entity.DeliveryApprovalStatus;
+import com.fooddelivery.backend.entity.Role;
+import com.fooddelivery.backend.repository.UserRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.beans.factory.annotation.Value;
@@ -23,12 +26,23 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http,
                                                    UrlBasedCorsConfigurationSource corsConfigurationSource,
-                                                   JwtService jwtService) throws Exception {
+                                                   JwtService jwtService,
+                                                   UserRepository users) throws Exception {
         JwtAuthenticationConverter authenticationConverter = new JwtAuthenticationConverter();
         authenticationConverter.setJwtGrantedAuthoritiesConverter(jwt -> {
             String role = jwt.getClaimAsString("role");
             if (role == null || !List.of("ADMIN", "CUSTOMER", "DELIVERY").contains(role)) {
                 return List.of();
+            }
+            if ("DELIVERY".equals(role)) {
+                try {
+                    Long id = Long.valueOf(jwt.getSubject());
+                    boolean approved = users.findById(id).map(user -> user.getRole() == Role.DELIVERY
+                            && user.getDeliveryApprovalStatus() == DeliveryApprovalStatus.APPROVED).orElse(false);
+                    if (!approved) return List.of();
+                } catch (NumberFormatException exception) {
+                    return List.of();
+                }
             }
             return List.of(new SimpleGrantedAuthority("ROLE_" + role));
         });
@@ -50,6 +64,8 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.GET, "/api/test", "/api/categories", "/api/collections", "/api/footer-settings").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/foods/available/**", "/api/foods/category/**", "/api/foods/search", "/api/foods/*").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/delivery/application").authenticated()
+                        .requestMatchers("/api/delivery/applications", "/api/delivery/applications/**").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/collections/admin/all").hasRole("ADMIN")
                         .requestMatchers(HttpMethod.GET, "/api/collections/*").permitAll()
                         .requestMatchers("/api/foods/**", "/api/categories/**", "/api/collections/**", "/api/footer-settings/**").hasRole("ADMIN")

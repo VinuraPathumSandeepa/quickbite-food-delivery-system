@@ -56,7 +56,7 @@ function Login() {
 
       const user = await loginUser(formData.email, formData.password);
 
-      navigate(getLandingPath(user.role), { replace: true });
+      navigate(getLandingPath(user.role, user.deliveryApprovalStatus), { replace: true });
     } catch (error) {
       const backendErrors = getBackendFieldErrors(error);
 
@@ -73,7 +73,7 @@ function Login() {
   };
 
   if (authReady && currentUser) {
-    return <Navigate to={getLandingPath(currentUser.role)} replace />;
+    return <Navigate to={getLandingPath(currentUser.role, currentUser.deliveryApprovalStatus)} replace />;
   }
 
   return (

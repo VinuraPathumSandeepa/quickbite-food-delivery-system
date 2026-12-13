@@ -48,7 +48,9 @@ public class AuthController {
         Long userId = Long.valueOf(jwt.getSubject());
         User user = userRepository.findById(userId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED));
-        return ResponseEntity.ok(new AuthResponse(
-                user.getId(), user.getFullName(), user.getEmail(), user.getRole(), "Session valid"));
+        AuthResponse response = new AuthResponse(
+                user.getId(), user.getFullName(), user.getEmail(), user.getRole(), "Session valid");
+        response.setDeliveryApprovalStatus(user.getDeliveryApprovalStatus());
+        return ResponseEntity.ok(response);
     }
 }

@@ -1,6 +1,7 @@
 package com.fooddelivery.backend.dto;
 
 import com.fooddelivery.backend.entity.Role;
+import com.fooddelivery.backend.entity.DeliveryApprovalStatus;
 import java.time.Instant;
 
 public class AuthResponse {
@@ -12,6 +13,7 @@ public class AuthResponse {
     private String message;
     private String accessToken;
     private Instant expiresAt;
+    private DeliveryApprovalStatus deliveryApprovalStatus;
 
     public AuthResponse() {
     }
@@ -52,6 +54,10 @@ public class AuthResponse {
         return expiresAt;
     }
 
+    public DeliveryApprovalStatus getDeliveryApprovalStatus() {
+        return deliveryApprovalStatus;
+    }
+
     public void setId(Long id) {
         this.id = id;
     }
@@ -78,5 +84,9 @@ public class AuthResponse {
 
     public void setExpiresAt(Instant expiresAt) {
         this.expiresAt = expiresAt;
+    }
+
+    public void setDeliveryApprovalStatus(DeliveryApprovalStatus deliveryApprovalStatus) {
+        this.deliveryApprovalStatus = deliveryApprovalStatus;
     }
 }

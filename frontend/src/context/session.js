@@ -1,9 +1,10 @@
 const STORAGE_KEY = "quickbiteSession";
 const ROLES = new Set(["ADMIN", "CUSTOMER", "DELIVERY"]);
 
-export function getLandingPath(role) {
+export function getLandingPath(role, deliveryApprovalStatus) {
   if (role === "ADMIN") return "/admin/dashboard";
-  if (role === "DELIVERY") return "/delivery/dashboard";
+  if (role === "DELIVERY") return deliveryApprovalStatus !== undefined && deliveryApprovalStatus !== "APPROVED"
+    ? "/delivery/application" : "/delivery/dashboard";
   return "/menu";
 }
 

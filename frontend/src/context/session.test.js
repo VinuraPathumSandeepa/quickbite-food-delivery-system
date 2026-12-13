@@ -44,5 +44,8 @@ test("logout removes the session and roles map to expected pages", () => {
   assert.equal(readStoredSession(storage), null);
   assert.equal(getLandingPath("ADMIN"), "/admin/dashboard");
   assert.equal(getLandingPath("DELIVERY"), "/delivery/dashboard");
+  assert.equal(getLandingPath("DELIVERY", "PENDING"), "/delivery/application");
+  assert.equal(getLandingPath("DELIVERY", "REJECTED"), "/delivery/application");
+  assert.equal(getLandingPath("DELIVERY", "APPROVED"), "/delivery/dashboard");
   assert.equal(getLandingPath("CUSTOMER"), "/menu");
 });

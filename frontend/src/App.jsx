@@ -24,6 +24,7 @@ const AdminOrders = lazy(() => import("./pages/AdminOrders"));
 const DeliveryDashboard = lazy(() => import("./pages/DeliveryDashboard"));
 const DeliveryAssignedOrders = lazy(() => import("./pages/DeliveryAssignedOrders"));
 const DeliveryCompletedOrders = lazy(() => import("./pages/DeliveryCompletedOrders"));
+const DeliveryApplicationStatus = lazy(() => import("./pages/DeliveryApplicationStatus"));
 const BeyondTheBite = lazy(() => import("./pages/BeyondTheBite"));
 
 function App() {
@@ -146,6 +147,11 @@ function App() {
       />
 
       {/* Delivery Pages */}
+      <Route path="/delivery/application" element={
+        <ProtectedRoute allowedRoles={["DELIVERY"]} allowPendingDelivery>
+          <DeliveryApplicationStatus />
+        </ProtectedRoute>
+      } />
       <Route
         path="/delivery/dashboard"
         element={

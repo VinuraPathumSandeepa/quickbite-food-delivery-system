@@ -41,6 +41,10 @@ public class User {
 
     private Boolean available = true;
 
+    @Enumerated(EnumType.STRING)
+    @Column(name = "delivery_approval_status", length = 16)
+    private DeliveryApprovalStatus deliveryApprovalStatus;
+
     public User() {
     }
 
@@ -98,6 +102,10 @@ public class User {
         return available;
     }
 
+    public DeliveryApprovalStatus getDeliveryApprovalStatus() {
+        return deliveryApprovalStatus;
+    }
+
     public void setId(Long id) {
         this.id = id;
     }
@@ -136,5 +144,9 @@ public class User {
 
     public void setAvailable(Boolean available) {
         this.available = available;
+    }
+
+    public void setDeliveryApprovalStatus(DeliveryApprovalStatus deliveryApprovalStatus) {
+        this.deliveryApprovalStatus = deliveryApprovalStatus;
     }
 }

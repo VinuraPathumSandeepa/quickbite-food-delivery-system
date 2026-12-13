@@ -1,0 +1,15 @@
+.delivery-application-page { min-height: 100vh; min-height: 100dvh; background: var(--page-bg); color: var(--text); padding: 24px clamp(18px, 4vw, 64px); }
+.delivery-application-topbar { max-width: 1000px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+.delivery-application-brand { color: var(--heading); font-size: 1.5rem; font-weight: 850; }
+.delivery-application-brand span { color: var(--primary); }
+.delivery-application-card { max-width: 580px; margin: clamp(54px, 12vh, 130px) auto 40px; padding: clamp(26px, 5vw, 48px); border: 1px solid var(--border); border-radius: 24px; background: var(--surface); box-shadow: var(--shadow); }
+.delivery-application-eyebrow { color: var(--primary); font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.delivery-application-card h1 { color: var(--heading); font-size: clamp(1.8rem, 4vw, 2.65rem); line-height: 1.12; margin: 12px 0 18px; }
+.delivery-application-card p { color: var(--muted); line-height: 1.6; }
+.delivery-application-card .delivery-application-state { display: inline-block; padding: 8px 12px; border-radius: 9px; background: var(--surface-accent); color: var(--heading); font-weight: 700; }
+.delivery-application-error { color: var(--danger) !important; }
+.delivery-application-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.delivery-application-actions button { min-height: 44px; padding: 10px 18px; border-radius: 11px; background: var(--primary); color: #161a20; font-weight: 750; cursor: pointer; }
+.delivery-application-actions button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.delivery-application-actions button:disabled { opacity: .55; cursor: wait; }
+.delivery-application-actions .delivery-application-signout { background: var(--surface-elevated); color: var(--heading); border: 1px solid var(--border); }

@@ -4,6 +4,7 @@ import com.fooddelivery.backend.dto.AuthResponse;
 import com.fooddelivery.backend.dto.LoginRequest;
 import com.fooddelivery.backend.dto.RegisterRequest;
 import com.fooddelivery.backend.entity.Role;
+import com.fooddelivery.backend.entity.DeliveryApprovalStatus;
 import com.fooddelivery.backend.entity.User;
 import com.fooddelivery.backend.repository.UserRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -47,18 +48,21 @@ public class AuthService {
         if (selectedRole == Role.DELIVERY) {
             user.setVehicleType(request.getVehicleType());
             user.setVehicleNumber(request.getVehicleNumber());
-            user.setAvailable(true);
+            user.setDeliveryApprovalStatus(DeliveryApprovalStatus.PENDING);
+            user.setAvailable(false);
         }
 
         User savedUser = userRepository.save(user);
 
-        return new AuthResponse(
+        AuthResponse response = new AuthResponse(
                 savedUser.getId(),
                 savedUser.getFullName(),
                 savedUser.getEmail(),
                 savedUser.getRole(),
                 "Registration successful"
         );
+        response.setDeliveryApprovalStatus(savedUser.getDeliveryApprovalStatus());
+        return response;
     }
 
     public AuthResponse login(LoginRequest request) {
@@ -72,12 +76,14 @@ public class AuthService {
             throw new RuntimeException("Invalid email or password");
         }
 
-        return new AuthResponse(
+        AuthResponse response = new AuthResponse(
                 user.getId(),
                 user.getFullName(),
                 user.getEmail(),
                 user.getRole(),
                 "Login successful"
         );
+        response.setDeliveryApprovalStatus(user.getDeliveryApprovalStatus());
+        return response;
     }
 }
