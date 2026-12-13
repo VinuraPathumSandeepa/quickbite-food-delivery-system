@@ -257,7 +257,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="collections-section" aria-labelledby="home-collections-title">
+      {(loadingCollections || collectionsError || collections.length > 0) && <section className="collections-section" aria-labelledby="home-collections-title">
         <div className="section-title">
           <h2 id="home-collections-title">Top Collections</h2>
           <p>Explore collections from the QuickBite menu</p>
@@ -266,8 +266,6 @@ function Home() {
           <p className="home-inline-state" role="status">Loading collections…</p>
         ) : collectionsError ? (
           <p className="home-inline-state" role="alert">{collectionsError} <button type="button" onClick={retryCollections}>Try again</button></p>
-        ) : collections.length === 0 ? (
-          <p className="home-inline-state">Collections will appear here when available.</p>
         ) : (
           <div className="home-collections-grid">
             {collections.map((collection) => (
@@ -278,7 +276,7 @@ function Home() {
             ))}
           </div>
         )}
-      </section>
+      </section>}
 
       <section className="beyond-promo-section" aria-labelledby="beyond-promo-title">
         <div className="beyond-promo">
