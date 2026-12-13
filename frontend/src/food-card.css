@@ -2,10 +2,10 @@
 .featured-section .food-grid, .menu-section .food-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.35vw, 20px); }
 .food-grid .food-card {
   height: 100%; min-width: 0; overflow: hidden; border: 1px solid var(--border);
-  border-radius: 16px; background: var(--surface); box-shadow: 0 8px 25px rgba(22, 33, 45, .07);
+  border-radius: 16px; background: var(--surface); box-shadow: var(--shadow);
   animation: none; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
 }
-.food-grid .food-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); box-shadow: 0 15px 32px rgba(22, 33, 45, .13); }
+.food-grid .food-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); box-shadow: var(--shadow), 0 8px 20px rgba(0, 0, 0, .08); }
 .food-grid .food-image-wrap { position: relative; flex: none; aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-elevated); }
 .food-grid .food-image { width: 100%; height: 100%; object-fit: cover; transition: transform .4s ease; }
 .food-grid .food-card:hover .food-image { transform: scale(1.035); }
@@ -21,6 +21,7 @@
 .food-grid .food-price { min-width: 0; margin: 0; color: var(--primary-dark); font-size: 16px; font-weight: 850; line-height: 1.25; overflow-wrap: anywhere; }
 .food-add-btn { display: inline-flex; align-items: center; justify-content: center; flex: none; min-width: 64px; min-height: 40px; padding: 8px 11px; border: 0; border-radius: 10px; background: var(--primary); color: #16212d; font-size: 13px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
 .food-add-btn:hover:not(:disabled) { background: #ff9873; transform: translateY(-1px); }
+.food-add-btn:focus-visible, .food-quantity-control button:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 2px; }
 .food-add-btn:disabled { cursor: not-allowed; opacity: .62; }
 .food-quantity-control { display: inline-flex; align-items: center; justify-content: space-between; gap: 3px; min-width: 106px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-elevated); }
 .food-quantity-control button { display: grid; place-items: center; width: 36px; height: 38px; padding: 0; border: 0; border-radius: 9px; background: transparent; color: var(--primary-dark); font-size: 20px; font-weight: 750; }

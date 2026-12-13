@@ -27,7 +27,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 66% center;
+  object-position: right center;
 }
 .homepage .home-hero-media::after {
   content: "";
@@ -80,7 +80,7 @@
   transition: background .2s ease, transform .2s ease;
 }
 .homepage .home-hero-cta:hover { background: #ff9873; transform: translateY(-2px); }
-.homepage .home-hero-cta:focus-visible { outline-color: #fff; }
+.homepage .home-hero-cta:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 @media (max-width: 700px) {
   .homepage .home-customer-greeting { width: calc(100% - 24px); margin: 14px auto -3px; padding-inline: 5px; }
   .homepage .home-hero {
@@ -189,6 +189,9 @@
   font-weight: 800;
 }
 .homepage .home-search button:hover { background: #ff9873; }
+.homepage .home-search button:focus-visible,
+.homepage .home-category-card:focus-visible,
+.homepage .home-category-header a:focus-visible { outline: 3px solid var(--primary-dark); outline-offset: 3px; }
 .homepage .home-category-header {
   display: flex;
   align-items: baseline;
@@ -275,8 +278,10 @@
 
 /* Keep the editorial second line intact at narrow desktop and small phones. */
 @media (min-width: 701px) and (max-width: 950px) {
+  .homepage .home-hero { grid-template-columns: minmax(0, 53%) minmax(0, 47%); }
   .homepage .home-hero-content { padding: 32px; }
-  .homepage .home-hero h1 { font-size: 42px; }
+  .homepage .home-hero h1 { font-size: 38px; }
+  .homepage .home-hero h1 span { white-space: nowrap; }
 }
 @media (min-width: 1440px) {
   .homepage .home-hero h1 { font-size: 66px; }
