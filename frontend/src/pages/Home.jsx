@@ -158,6 +158,8 @@ function Home() {
     <div className="app-page homepage">
       <Navbar />
 
+      {firstName && <p className="home-customer-greeting">Welcome back, <strong>{firstName}.</strong></p>}
+
       <section className="home-hero" aria-labelledby="home-hero-title">
         <picture className="home-hero-media">
           <source media="(max-width: 700px)" srcSet="/media/quickbite-hero-mobile.webp" />
@@ -183,7 +185,7 @@ function Home() {
         <div className="home-discovery-heading">
           <div>
             <p className="home-section-kicker">FIND YOUR NEXT FAVOURITE</p>
-            <h2 id="home-discovery-title">{firstName ? `Welcome back, ${firstName}.` : "What are you craving today?"}</h2>
+            <h2 id="home-discovery-title">What are you craving today?</h2>
           </div>
           <form className="home-search" role="search" onSubmit={submitSearch}>
             <label className="home-search-label" htmlFor="home-food-search">Search the menu</label>
@@ -194,7 +196,7 @@ function Home() {
           </form>
         </div>
         <div className="home-category-header">
-          <h3>Browse categories</h3>
+          <h3>Explore Categories</h3>
           <Link to="/menu">View all meals <span aria-hidden="true">↗</span></Link>
         </div>
         {loadingCategories ? (
@@ -276,21 +278,6 @@ function Home() {
             ))}
           </div>
         )}
-      </section>
-
-      <section className="home-service-highlights" aria-label="How QuickBite works">
-        <div className="home-service-item">
-          <span className="home-service-icon"><Icon name="menu" size={22} /></span>
-          <div><h3>Find a favourite</h3><p>Browse available meals and categories.</p></div>
-        </div>
-        <div className="home-service-item">
-          <span className="home-service-icon"><Icon name="cart" size={22} /></span>
-          <div><h3>Build your order</h3><p>Add dishes to your cart and review checkout.</p></div>
-        </div>
-        <div className="home-service-item">
-          <span className="home-service-icon"><Icon name="orders" size={22} /></span>
-          <div><h3>Follow the journey</h3><p>See your orders and available tracking updates.</p></div>
-        </div>
       </section>
 
       <section className="beyond-promo-section" aria-labelledby="beyond-promo-title">
