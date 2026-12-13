@@ -5,9 +5,10 @@ import { useAuth } from "../context/AuthContext";
 import { foodImageSource, handleFoodImageError } from "../utils/foodImage";
 import DialogShell from "./DialogShell";
 import { safeCustomerMessage } from "../utils/validation";
+import { canAttemptFoodAdd, foodAddLabel } from "../utils/foodCardAuth";
 
 function FoodCard({ food, cartItem }) {
-  const { currentUser } = useAuth();
+  const { currentUser, authReady } = useAuth();
   const navigate = useNavigate();
 
   const [showLoginPrompt, setShowLoginPrompt] = useState(false);
@@ -50,7 +51,7 @@ function FoodCard({ food, cartItem }) {
   };
 
   const addToCart = async () => {
-    if (busy || unavailable) return;
+    if (!canAttemptFoodAdd({ authReady, busy, unavailable })) return;
     if (!currentUser) {
       setShowLoginPrompt(true);
       return;
@@ -115,9 +116,9 @@ function FoodCard({ food, cartItem }) {
                 <button type="button" onClick={() => changeQuantity(1)} disabled={busy} aria-label={`Add one ${food.name} to cart`}>+</button>
               </div>
             ) : (
-              <button type="button" className="food-add-btn" onClick={addToCart} disabled={busy || unavailable}
+              <button type="button" className="food-add-btn" onClick={addToCart} disabled={!canAttemptFoodAdd({ authReady, busy, unavailable })}
                 aria-label={unavailable ? `${food.name} unavailable` : `Add ${food.name} to cart`}>
-                {unavailable ? "Unavailable" : busy ? "Adding…" : "Add +"}
+                {foodAddLabel({ authReady, busy, unavailable })}
               </button>
             )}
           </div>
