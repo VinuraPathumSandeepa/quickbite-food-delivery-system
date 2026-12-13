@@ -3,6 +3,7 @@ package com.fooddelivery.backend.service;
 import com.fooddelivery.backend.dto.LoginRequest;
 import com.fooddelivery.backend.dto.RegisterRequest;
 import com.fooddelivery.backend.entity.Role;
+import com.fooddelivery.backend.entity.DeliveryApprovalStatus;
 import com.fooddelivery.backend.entity.User;
 import com.fooddelivery.backend.repository.UserRepository;
 import org.junit.jupiter.api.Test;
@@ -38,7 +39,13 @@ class AuthServiceTests {
             request.setEmail(role.name().toLowerCase() + "@example.com");
             request.setPassword("example-password");
             request.setRole(role);
-            assertEquals(role, auth.register(request).getRole());
+            var response = auth.register(request);
+            assertEquals(role, response.getRole());
+            if (role == Role.DELIVERY) {
+                assertEquals(DeliveryApprovalStatus.PENDING, response.getDeliveryApprovalStatus());
+            } else {
+                assertNull(response.getDeliveryApprovalStatus());
+            }
         }
         verify(users, times(2)).save(any(User.class));
     }

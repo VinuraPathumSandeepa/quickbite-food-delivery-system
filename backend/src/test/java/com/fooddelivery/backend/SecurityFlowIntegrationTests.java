@@ -5,10 +5,12 @@ import tools.jackson.databind.ObjectMapper;
 import com.fooddelivery.backend.entity.FoodItem;
 import com.fooddelivery.backend.config.JwtService;
 import com.fooddelivery.backend.entity.NotificationType;
+import com.fooddelivery.backend.entity.DeliveryApprovalStatus;
 import com.fooddelivery.backend.entity.Role;
 import com.fooddelivery.backend.entity.User;
 import com.fooddelivery.backend.repository.FoodItemRepository;
 import com.fooddelivery.backend.repository.NotificationRepository;
+import com.fooddelivery.backend.repository.DeliveryApprovalAuditRepository;
 import com.fooddelivery.backend.repository.UserRepository;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,6 +55,7 @@ class SecurityFlowIntegrationTests {
     @Autowired UserRepository users;
     @Autowired FoodItemRepository foods;
     @Autowired NotificationRepository notifications;
+    @Autowired DeliveryApprovalAuditRepository approvalAudits;
     @Autowired PasswordEncoder encoder;
 
     private JsonNode call(MockHttpServletRequestBuilder request) throws Exception {
@@ -106,6 +109,12 @@ class SecurityFlowIntegrationTests {
         String other = login(otherEmail);
         String driver = login(driverEmail);
         String adminToken = login(adminEmail);
+        mvc.perform(as(body(put("/api/delivery/applications/" + driverId + "/decision"),
+                Map.of("decision", "APPROVED")), customer)).andExpect(status().isForbidden());
+        assertEquals("PENDING", call(as(get("/api/delivery/application"), driver)).get("status").asText());
+        mvc.perform(as(get("/api/delivery/orders/" + driverId), driver)).andExpect(status().isForbidden());
+        call(as(body(put("/api/delivery/applications/" + driverId + "/decision"),
+                Map.of("decision", "APPROVED")), adminToken));
         assertEquals(customerId, call(as(get("/api/auth/me"), customer)).get("id").asLong());
         mvc.perform(get("/api/orders/customer/" + customerId)).andExpect(status().isUnauthorized());
         mvc.perform(as(get("/api/orders"), customer)).andExpect(status().isForbidden());
@@ -150,7 +159,13 @@ class SecurityFlowIntegrationTests {
         for (String next : new String[]{"PREPARING", "READY_FOR_PICKUP"}) {
             call(as(body(put("/api/orders/" + orderId + "/status"), Map.of("status", next)), adminToken));
         }
+        long pendingDriverId = register("pending-" + suffix + "@example.test", "DELIVERY").get("id").asLong();
+        mvc.perform(as(body(put("/api/delivery/assign/" + orderId),
+                Map.of("deliveryPersonId", pendingDriverId)), adminToken)).andExpect(status().isConflict());
+        assertTrue(notifications.findByRecipientIdOrderByCreatedAtDesc(pendingDriverId).isEmpty());
         call(as(body(put("/api/delivery/assign/" + orderId), Map.of("deliveryPersonId", driverId)), adminToken));
+        mvc.perform(as(body(put("/api/delivery/applications/" + driverId + "/decision"),
+                Map.of("decision", "REJECTED")), adminToken)).andExpect(status().isConflict());
         assertEquals(1, notifications.findByRecipientIdOrderByCreatedAtDesc(customerId).stream()
                 .filter(n -> n.getType() == NotificationType.CUSTOMER_DELIVERY_ASSIGNED).count());
         mvc.perform(as(put("/api/delivery/orders/" + orderId + "/accept/" + otherId), driver))
@@ -178,6 +193,60 @@ class SecurityFlowIntegrationTests {
                 .andExpect(status().isOk());
         assertEquals(0, call(as(get("/api/notifications/user/" + customerId + "/unread-count"), customer))
                 .get("unreadCount").asInt());
+    }
+
+    @Test
+    void deliveryApprovalIsAdminOnlyAndOldJwtFollowsCurrentStatus() throws Exception {
+        String suffix = UUID.randomUUID().toString();
+        String driverEmail = "approval-driver-" + suffix + "@example.test";
+        String adminEmail = "approval-admin-" + suffix + "@example.test";
+        long driverId = register(driverEmail, "DELIVERY").get("id").asLong();
+        User admin = new User();
+        admin.setFullName("Approval Admin");
+        admin.setEmail(adminEmail);
+        admin.setPassword(encoder.encode("integration-pass-123"));
+        admin.setRole(Role.ADMIN);
+        admin = users.saveAndFlush(admin);
+        String driverToken = login(driverEmail);
+        String adminToken = login(adminEmail);
+        assertEquals(DeliveryApprovalStatus.PENDING, users.findById(driverId).orElseThrow().getDeliveryApprovalStatus());
+        assertFalse(users.findById(driverId).orElseThrow().getAvailable());
+        assertEquals("PENDING", call(as(get("/api/delivery/application"), driverToken)).get("status").asText());
+        mvc.perform(as(get("/api/delivery/orders/" + driverId), driverToken)).andExpect(status().isForbidden());
+        mvc.perform(as(body(put("/api/delivery/applications/" + driverId + "/decision"),
+                Map.of("decision", "APPROVED")), driverToken)).andExpect(status().isForbidden());
+        mvc.perform(as(body(put("/api/delivery/applications/" + admin.getId() + "/decision"),
+                Map.of("decision", "APPROVED")), adminToken)).andExpect(status().isForbidden());
+        call(as(body(put("/api/delivery/applications/" + driverId + "/decision"),
+                Map.of("decision", "APPROVED")), adminToken));
+        mvc.perform(as(get("/api/delivery/orders/" + driverId), driverToken)).andExpect(status().isOk());
+        assertEquals(admin.getId(), approvalAudits.findByDeliveryUserIdOrderByReviewedAtDesc(driverId)
+                .getFirst().getReviewerUserId());
+        assertNotNull(approvalAudits.findByDeliveryUserIdOrderByReviewedAtDesc(driverId)
+                .getFirst().getReviewedAt());
+        assertEquals(1, call(as(get("/api/delivery/applications/" + driverId + "/audit"), adminToken)).size());
+        mvc.perform(as(get("/api/delivery/applications/" + driverId + "/audit"), driverToken))
+                .andExpect(status().isForbidden());
+        call(as(body(put("/api/delivery/applications/" + driverId + "/decision"),
+                Map.of("decision", "REJECTED")), adminToken));
+        mvc.perform(as(get("/api/delivery/orders/" + driverId), driverToken)).andExpect(status().isForbidden());
+        assertEquals("REJECTED", call(as(get("/api/auth/me"), driverToken)).get("deliveryApprovalStatus").asText());
+        assertEquals(2, approvalAudits.findByDeliveryUserIdOrderByReviewedAtDesc(driverId).size());
+    }
+
+    @Test
+    void legacyDeliveryAccountNeedsExplicitReview() throws Exception {
+        String suffix = UUID.randomUUID().toString();
+        User driver = new User();
+        driver.setFullName("Legacy Driver");
+        driver.setEmail("legacy-" + suffix + "@example.test");
+        driver.setPassword(encoder.encode("integration-pass-123"));
+        driver.setRole(Role.DELIVERY);
+        driver.setAvailable(true);
+        driver = users.saveAndFlush(driver);
+        String token = login(driver.getEmail());
+        mvc.perform(as(get("/api/delivery/orders/" + driver.getId()), token)).andExpect(status().isForbidden());
+        assertTrue(users.findById(driver.getId()).orElseThrow().getAvailable());
     }
 
     @Test

@@ -4,7 +4,7 @@ Production must not be changed by this branch alone. Keep the existing JWT secre
 
 ## Existing accounts and review
 
-The recoverable 2026-12-12 production snapshot contains **two Delivery accounts and no assigned orders for either at snapshot time**. A dedicated QA Delivery account was registered on 2026-12-13. This is not a current production inventory. Before rollout, take a fresh consistent backup and run read-only queries against the live TiDB database:
+The recoverable 2026-12-12 production snapshot contains **two Delivery accounts and no assigned orders for either at snapshot time**. A read-only live TiDB query on 2026-12-13 found **three** Delivery accounts (the two historical accounts plus the dedicated QA account), all marked available and none assigned to an order. This inventory can change. Before rollout, take a fresh consistent backup and run read-only queries against the live TiDB database:
 
 ```sql
 SELECT u.id, u.available, COUNT(o.id) AS total_orders,
